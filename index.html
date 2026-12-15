@@ -1,91 +1,60 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090711">
-<title>GhostFollow — See who doesn't follow back</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090f">
+<title>GhostFollow — Find your non-followers</title>
+<meta name="description" content="Privately compare your Instagram followers and following from your own data export.">
 <style>
-:root{color-scheme:dark;--bg:#090711;--panel:#141020;--panel2:#1b152b;--line:#302541;--muted:#aaa0ba;--text:#f8f5ff;--pink:#ff4fa3;--violet:#9b7bff;--green:#7ce6b0}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#30204b 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{width:min(900px,calc(100% - 32px));margin:auto;padding:42px 0 64px}.top{text-align:center;margin-bottom:30px}.logo{display:inline-grid;place-items:center;width:58px;height:58px;border:1px solid #60447e;border-radius:18px;background:linear-gradient(135deg,#39204d,#1a1230);font-size:27px;box-shadow:0 8px 40px #a34dff24}.eyebrow{color:#c5a8ff;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin:16px 0 6px}h1{font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacing:-.05em;margin:0}h1 span{background:linear-gradient(90deg,var(--pink),#b69aff);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--muted);max-width:540px;margin:13px auto 0}.panel{background:linear-gradient(180deg,#191327,#110e1b);border:1px solid var(--line);border-radius:22px;padding:24px;margin:18px 0;box-shadow:0 18px 60px #0004}.panel h2{font-size:18px;margin:0 0 12px}.notice{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:15px;background:#171226;border:1px solid #3a2b50;border-radius:15px}.notice .ico{font-size:20px}.notice p{margin:0;color:#c9c0d6;font-size:13px}.notice strong{color:#fff}.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;color:#ddd4e8;font-size:13px}.check input{accent-color:var(--pink);margin-top:4px;width:16px;height:16px}.upload{display:block;margin-top:18px;border:1px dashed #72528f;border-radius:16px;padding:27px 16px;text-align:center;background:#1a1328;cursor:pointer;transition:.2s}.upload:hover{border-color:var(--pink);background:#211630}.upload input{display:none}.upload .up{font-size:30px}.upload b{display:block;margin:6px 0}.upload small{color:var(--muted)}button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(90deg,#ed439c,#9269f7);color:white;font-weight:750;cursor:pointer;font-size:14px}button:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.secondary{background:#29213a;border:1px solid #443652}.status{margin-top:13px;color:#c7b9d9;font-size:13px;min-height:20px}.error{color:#ff9cbf}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#1b1528;border:1px solid #342842;border-radius:15px;padding:15px}.stat strong{display:block;font-size:28px;letter-spacing:-.04em}.stat small{color:var(--muted)}.toolbar{display:flex;gap:10px;margin:16px 0}.toolbar input{flex:1;min-width:0;background:#0f0b18;border:1px solid #40334f;border-radius:11px;padding:11px 13px;color:white;font:inherit}.list{display:grid;gap:8px;max-height:390px;overflow:auto}.person{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:12px;background:#1b1528;border:1px solid #30253e}.person a{color:#d7c5ff;text-decoration:none;font-weight:650}.person a:hover{text-decoration:underline}.empty{text-align:center;padding:28px;color:var(--muted)}.foot{text-align:center;color:#81768f;font-size:12px;margin-top:24px}.hidden{display:none!important}.pill{display:inline-block;color:#9deac0;background:#153125;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:750}
-@media(max-width:600px){.wrap{padding-top:25px}.panel{padding:18px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:23px}.stat small{font-size:11px}}
+:root{color-scheme:dark;--bg:#09090f;--panel:#13131e;--panel2:#1b1b29;--line:#303044;--muted:#a09fb4;--text:#f7f5ff;--purple:#a58aff;--pink:#ef8bc7;--green:#83e4b8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#382455 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto;padding:28px 0 55px}.nav{height:55px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12;margin-bottom:48px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.5px}.mark{width:33px;height:33px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#a58aff,#ef8bc7);color:#171020;font-weight:900}.privacy{font-size:11px;color:#a7ebc9;border:1px solid #83e4b844;background:#83e4b80d;padding:7px 11px;border-radius:99px}
+.hero{text-align:center;max-width:650px;margin:0 auto 34px}.eyebrow{color:#c6b1ff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(39px,7vw,62px);line-height:1.04;letter-spacing:-2.7px;margin:16px 0}.gradient{background:linear-gradient(100deg,#c2aaff,#f0a0d1);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:550px;margin:auto;line-height:1.7}
+.panel{max-width:700px;margin:auto;background:linear-gradient(160deg,#191927,#11111b);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 22px 80px #0006}.panel h2{font-size:18px;margin:0 0 7px}.sub{font-size:13px;color:var(--muted);margin:0 0 18px}.drop{display:block;border:1.5px dashed #61577d;border-radius:16px;padding:28px 15px;text-align:center;background:#a58aff09;cursor:pointer;transition:.2s}.drop:hover,.drop.over{border-color:var(--purple);background:#a58aff15}.upload-icon{width:45px;height:45px;margin:0 auto 10px;border-radius:14px;background:#a58aff20;color:#cbbaff;display:grid;place-items:center;font-size:24px}.drop strong{display:block}.drop small{display:block;color:var(--muted);font-size:12px;margin-top:6px}.file-name{color:#cdbfff!important;overflow-wrap:anywhere}
+.notice{margin-top:17px;padding:14px 15px;border:1px solid #83e4b82c;background:#83e4b809;border-radius:13px}.notice b{display:block;color:#a9efce;font-size:13px;margin-bottom:5px}.notice p{font-size:12px;color:#c0bfd0;line-height:1.65;margin:0}.agree{display:flex;gap:10px;align-items:flex-start;margin:15px 0;color:#d2cfdf;font-size:12px;line-height:1.5}.agree input{accent-color:var(--purple);margin-top:2px}.primary{width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(100deg,#a58aff,#c47ee3);color:#120d1b;font-weight:850;cursor:pointer}.primary:disabled{opacity:.42;cursor:not-allowed}.error{color:#ff9db1;font-size:12px;margin-top:12px;min-height:18px}.hint{text-align:center;color:#77778d;font-size:11px;margin:12px 0 0}
+.results{max-width:850px;margin:24px auto 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{display:block;font-size:26px;letter-spacing:-1px}.stat span{color:var(--muted);font-size:11px}.stat.highlight b{color:#c7b2ff}.result-panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}.result-head{padding:16px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.result-head h2{font-size:17px;margin:0}.actions{display:flex;gap:8px}.secondary{background:var(--panel2);border:1px solid var(--line);color:#e9e5f4;padding:8px 11px;border-radius:9px;font-size:11px;cursor:pointer}.search-wrap{padding:12px 16px}.search{width:100%;background:#0b0b13;border:1px solid var(--line);border-radius:9px;color:white;padding:10px 12px;outline:none}.search:focus{border-color:var(--purple)}.user-list{max-height:400px;overflow:auto}.user{display:flex;justify-content:space-between;align-items:center;padding:12px 17px;border-top:1px solid #ffffff0b}.user a{color:#e4d9ff;text-decoration:none;font-weight:650;font-size:13px}.user a:hover{color:#c7b2ff}.tag{font-size:10px;color:#f2acd4;background:#ef8bc712;border:1px solid #ef8bc733;padding:4px 8px;border-radius:99px}.empty{text-align:center;padding:32px;color:var(--muted);font-size:13px}.foot{text-align:center;color:#77768b;font-size:11px;line-height:1.7;margin-top:30px}.hidden{display:none!important}
+@media(max-width:600px){.wrap{padding-top:18px}.nav{margin-bottom:37px}.panel{padding:17px}.hero h1{letter-spacing:-1.8px}.stats{gap:7px}.stat{padding:11px 9px}.stat b{font-size:22px}.stat span{font-size:10px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 </head>
-<body><main class="wrap">
-<header class="top"><div class="logo">👻</div><div class="eyebrow">Private Instagram list checker</div><h1>Ghost<span>Follow</span></h1><p class="sub">Find the accounts you follow that don't follow you back — using your own Instagram data export.</p></header>
+<body><div class="wrap">
+<header class="nav"><div class="brand"><span class="mark">G</span> GhostFollow</div><span class="privacy">✦ Browser-based processing</span></header>
+<section class="hero"><div class="eyebrow">Your Instagram data · Your control</div><h1>See who doesn't<br><span class="gradient">follow you back.</span></h1><p>Upload your Instagram data export ZIP. GhostFollow compares your followers and following lists right here in your browser.</p></section>
 <section class="panel" id="uploadPanel">
-<h2>🔐 Your data stays on your device</h2>
-<div class="notice"><div class="ico">🛡️</div><p><strong>What GhostFollow reads:</strong> only your followers and following lists inside the ZIP export. It compares those lists to find non-followers.<br><br><strong>What it doesn't ask for:</strong> your Instagram password or login. The ZIP is processed in this browser and its contents are not sent to a GhostFollow server. This is not an Instagram guarantee; only upload your own export.</p></div>
-<label class="check"><input type="checkbox" id="agree"><span>I understand what data is read and want to continue with my own Instagram export.</span></label>
-<label class="upload" id="dropzone"><input type="file" id="zipFile" accept=".zip,application/zip" disabled><span class="up">📦</span><b>Choose your Instagram ZIP file</b><small>Upload the original .zip directly — no need to extract it first.</small></label>
-<div class="status" id="status" aria-live="polite"></div>
+<h2>Upload your Instagram export</h2><p class="sub">Choose the original ZIP downloaded from Instagram. No need to extract it or select individual files.</p>
+<label class="drop" id="dropZone" for="zipFile"><div class="upload-icon">↑</div><strong>Drop your ZIP file here</strong><small>or tap to browse · .zip files only</small><small class="file-name" id="fileName"></small></label>
+<input id="zipFile" type="file" accept=".zip,application/zip" hidden>
+<div class="notice"><b>🔒 What we read & why</b><p>We read only your followers and following lists to compare them. Your ZIP is processed in this browser and is not sent to a GhostFollow server. We do not ask for your Instagram password or login. This independent tool cannot guarantee zero risk to your Instagram account.</p></div>
+<label class="agree"><input type="checkbox" id="consent"><span>I understand. This is my own Instagram data export, and I agree to let this page process the followers and following lists.</span></label>
+<button class="primary" id="analyze" disabled>Analyze my ZIP →</button><div class="error" id="error" role="alert"></div>
+<p class="hint">Supports Instagram JSON exports. When requesting your download, choose JSON and include Followers and Following.</p>
 </section>
-<section class="panel hidden" id="results">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>👀 Your results</h2><span class="pill">Processed in your browser</span></div>
-<div class="stats"><div class="stat"><strong id="followingCount">0</strong><small>Following</small></div><div class="stat"><strong id="followersCount">0</strong><small>Followers</small></div><div class="stat"><strong id="notBackCount">0</strong><small>Don't follow back</small></div></div>
-<div class="toolbar"><input id="search" type="search" placeholder="Search usernames…" aria-label="Search usernames"><button id="downloadCsv">Export CSV</button></div>
-<div class="list" id="list"></div>
-<div class="actions"><button class="secondary" id="clear">Clear results</button></div>
+<section class="results hidden" id="results" aria-live="polite">
+<div class="stats"><div class="stat"><b id="followersCount">0</b><span>Followers</span></div><div class="stat"><b id="followingCount">0</b><span>Following</span></div><div class="stat highlight"><b id="notBackCount">0</b><span>Don't follow back</span></div></div>
+<div class="result-panel"><div class="result-head"><h2>Not following you back</h2><div class="actions"><button class="secondary" id="downloadCsv">↓ CSV</button><button class="secondary" id="clear">Clear data</button></div></div><div class="search-wrap"><input class="search" id="search" type="search" placeholder="Search usernames…" aria-label="Search usernames"></div><div class="user-list" id="userList"></div></div>
 </section>
-<footer class="foot">GhostFollow is an independent tool and is not affiliated with Instagram or Meta.<br>Results reflect the data in the export you provide.</footer>
-</main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" referrerpolicy="no-referrer"></script>
+<footer class="foot">GhostFollow is independent and is not affiliated with Instagram or Meta.<br>Results reflect the data in the export you provide.</footer>
+</div>
 <script>
-const $=id=>document.getElementById(id);
-const agree=$('agree'), fileInput=$('zipFile'), status=$('status');
-let nonFollowers=[], followingTotal=0, followersTotal=0;
-agree.addEventListener('change',()=>{fileInput.disabled=!agree.checked;$('dropzone').style.opacity=agree.checked?'1':'.48';});
-$('dropzone').style.opacity='.48';
-function usernames(data){
- const rows=Array.isArray(data)?data:(data?.relationships_following||data?.relationships_followers||[]);
- const out=[];
- for(const row of rows){
-  const value=row?.string_list_data?.[0]?.value||row?.value||row?.title;
-  if(typeof value==='string'&&value.trim())out.push(value.trim().replace(/^@/,''));
- }
- return out;
-}
-function findFile(files,pattern){return Object.keys(files).find(p=>pattern.test(p)&&!files[p].dir);}
-async function readJson(zip,path){return JSON.parse(await zip.file(path).async('string'));}
-async function processZip(file){
- if(!window.JSZip)throw new Error('ZIP reader did not load. Check your internet connection and refresh the page.');
- const zip=await JSZip.loadAsync(file);
- const paths=Object.keys(zip.files);
- const followerPaths=paths.filter(p=>/followers(?:_\d+)?\.json$/i.test(p)&&!zip.files[p].dir);
- const followingPath=findFile(zip.files,/following\.json$/i);
- if(!followerPaths.length||!followingPath)throw new Error('Could not find the followers and following JSON files. In Instagram, request your information in JSON format and include Followers and Following.');
- const followerSet=new Set();
- for(const p of followerPaths){usernames(await readJson(zip,p)).forEach(u=>followerSet.add(u.toLowerCase()));}
- const followingUsers=usernames(await readJson(zip,followingPath));
- const uniqueFollowing=[...new Map(followingUsers.map(u=>[u.toLowerCase(),u])).values()];
- nonFollowers=uniqueFollowing.filter(u=>!followerSet.has(u.toLowerCase())).sort((a,b)=>a.localeCompare(b));
- followingTotal=uniqueFollowing.length;followersTotal=followerSet.size;
- $('followingCount').textContent=followingTotal.toLocaleString();
- $('followersCount').textContent=followersTotal.toLocaleString();
- $('notBackCount').textContent=nonFollowers.length.toLocaleString();
- $('results').classList.remove('hidden');renderList();$('results').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function renderList(){
- const q=$('search').value.trim().toLowerCase();
- const shown=nonFollowers.filter(u=>u.toLowerCase().includes(q));
- $('list').innerHTML='';
- if(!shown.length){$('list').innerHTML='<div class="empty">'+(nonFollowers.length?'No usernames match your search.':'Everyone in this export follows you back 🎉')+'</div>';return;}
- const frag=document.createDocumentFragment();
- shown.forEach(u=>{const div=document.createElement('div');div.className='person';const a=document.createElement('a');a.href='https://www.instagram.com/'+encodeURIComponent(u)+'/';a.target='_blank';a.rel='noopener noreferrer';a.textContent='@'+u;const label=document.createElement('span');label.className='pill';label.textContent='Not following back';div.append(a,label);frag.append(div);});
- $('list').append(frag);
-}
-fileInput.addEventListener('change',async e=>{
- const file=e.target.files?.[0];if(!file)return;
- $('results').classList.add('hidden');status.className='status';status.textContent='Reading ZIP in your browser…';
- try{await processZip(file);status.textContent='Done. Your ZIP was processed in this browser.';}
- catch(err){status.className='status error';status.textContent=err.message||'Something went wrong while reading the ZIP.';}
-});
+(()=>{const $=id=>document.getElementById(id);let selectedFile=null,notFollowingBack=[];
+const input=$('zipFile'),drop=$('dropZone'),analyze=$('analyze');
+function updateButton(){analyze.disabled=!selectedFile||!$('consent').checked}
+$('consent').addEventListener('change',updateButton);
+function setFile(file){$('error').textContent='';if(!file)return;if(!file.name.toLowerCase().endsWith('.zip')){$('error').textContent='Please choose the original .zip file from Instagram.';return}selectedFile=file;$('fileName').textContent='✓ '+file.name;updateButton()}
+input.addEventListener('change',e=>setFile(e.target.files[0]));
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+function clean(s){return s.trim().replace(/^@/,'').toLowerCase()}
+function entryName(entry){if(!entry||typeof entry!=='object')return null;const arr=entry.string_list_data;if(Array.isArray(arr)){for(const x of arr)if(x&&typeof x.value==='string'&&x.value.trim())return clean(x.value)}if(typeof entry.title==='string'&&entry.title.trim())return clean(entry.title);return null}
+function extractNames(data){let rows=[];if(Array.isArray(data))rows=data;else if(data&&Array.isArray(data.relationships_following))rows=data.relationships_following;else if(data&&Array.isArray(data.relationships_followers))rows=data.relationships_followers;else if(data&&Array.isArray(data.followers))rows=data.followers;return rows.map(entryName).filter(Boolean)}
+async function readJson(zip,path){const raw=await zip.file(path).async('string');return JSON.parse(raw.replace(/^\uFEFF/,''))}
+analyze.addEventListener('click',async()=>{if(!selectedFile||!$('consent').checked)return;analyze.disabled=true;analyze.textContent='Reading your ZIP…';$('error').textContent='';
+try{if(!window.JSZip)throw new Error('The ZIP reader could not load. Check your internet connection and refresh.');const zip=await JSZip.loadAsync(selectedFile);const paths=Object.keys(zip.files).filter(p=>!zip.files[p].dir);const followerPaths=paths.filter(p=>/(^|\/)followers?_\d+\.json$/i.test(p)).sort();const followingPath=paths.find(p=>/(^|\/)following\.json$/i.test(p));if(!followerPaths.length||!followingPath)throw new Error('Could not find the Instagram JSON files. Request your information in JSON format and include Followers and Following.');let followers=[];for(const p of followerPaths)followers.push(...extractNames(await readJson(zip,p)));const following=extractNames(await readJson(zip,followingPath));if(!followers.length&&!following.length)throw new Error('The lists appear empty or use an unsupported export format.');const followerSet=new Set(followers);notFollowingBack=[...new Set(following)].filter(n=>!followerSet.has(n)).sort((a,b)=>a.localeCompare(b));$('followersCount').textContent=new Set(followers).size.toLocaleString();$('followingCount').textContent=new Set(following).size.toLocaleString();$('notBackCount').textContent=notFollowingBack.length.toLocaleString();$('results').classList.remove('hidden');$('results').scrollIntoView({behavior:'smooth',block:'start'});renderList()
+}catch(err){$('error').textContent=err.message||'Something went wrong while reading this ZIP.'}
+finally{analyze.disabled=!selectedFile||!$('consent').checked;analyze.textContent='Analyze my ZIP →'}});
+function renderList(){const q=$('search').value.trim().toLowerCase(),shown=notFollowingBack.filter(n=>n.includes(q)),root=$('userList');root.innerHTML='';if(!shown.length){const d=document.createElement('div');d.className='empty';d.textContent=notFollowingBack.length?'No usernames match your search.':'Everyone you follow follows you back 🎉';root.append(d);return}const frag=document.createDocumentFragment();shown.forEach(n=>{const row=document.createElement('div');row.className='user';const a=document.createElement('a');a.href='https://www.instagram.com/'+encodeURIComponent(n)+'/';a.target='_blank';a.rel='noopener noreferrer';a.textContent='@'+n;const tag=document.createElement('span');tag.className='tag';tag.textContent="Doesn't follow back";row.append(a,tag);frag.append(row)});root.append(frag)}
 $('search').addEventListener('input',renderList);
-$('downloadCsv').addEventListener('click',()=>{
- const csv='username\n'+nonFollowers.map(u=>'"'+u.replace(/"/g,'""')+'"').join('\n');
- const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='ghostfollow-not-following-back.csv';a.click();URL.revokeObjectURL(url);
-});
-$('clear').addEventListener('click',()=>{nonFollowers=[];followingTotal=followersTotal=0;fileInput.value='';$('search').value='';$('results').classList.add('hidden');status.textContent='Results cleared from this page.';});
+$('downloadCsv').addEventListener('click',()=>{const csv='username\n'+notFollowingBack.map(n=>'"'+n.replace(/"/g,'""')+'"').join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='ghostfollow-non-followers.csv';a.click();URL.revokeObjectURL(url)});
+$('clear').addEventListener('click',()=>{selectedFile=null;notFollowingBack=[];input.value='';$('fileName').textContent='';$('consent').checked=false;$('results').classList.add('hidden');$('search').value='';$('error').textContent='';updateButton();window.scrollTo({top:0,behavior:'smooth'})});
+})();
 </script></body></html>
