@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0b12">
-<title>GhostFollow — Your follows, clearly.</title>
+<meta name="theme-color" content="#f5f6f2">
+<title>GhostFollow — Private follower comparison</title>
 <meta name="description" content="A private, browser-based way to compare your Instagram followers and following using your own data export.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%238e63f7'/%3E%3Cpath d='M18 47V28a14 14 0 0 1 28 0v19l-7-5-7 5-7-5z' fill='white'/%3E%3Ccircle cx='27' cy='29' r='2' fill='%238e63f7'/%3E%3Ccircle cx='37' cy='29' r='2' fill='%238e63f7'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./styles.css">
@@ -16,22 +16,22 @@
 <header class="nav">
 <a class="brand" href="#" aria-label="GhostFollow home">
 <span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 39V22a14 14 0 0 1 28 0v17l-7-5-7 5-7-5z"/><circle cx="19" cy="23" r="2"/><circle cx="29" cy="23" r="2"/></svg></span>
-<span>ghost<span class="brand-light">follow</span></span><span class="version">BETA</span>
+<span>ghost<span class="brand-light">follow</span></span><span class="version">PRIVATE BY DESIGN</span>
 </a>
-<div class="nav-right"><span class="privacy"><i></i> Runs on your device</span><a class="nav-link" href="#about">About</a><a class="nav-link" href="#legal">Legal</a></div>
+<div class="nav-right"><span class="privacy"><i></i> Local processing</span><a class="nav-link" href="#about">About</a><a class="nav-link" href="#legal">Legal</a></div>
 </header>
 <main>
 <section class="hero">
-<div class="eyebrow"><span class="spark">✦</span> YOUR SOCIAL CIRCLE, MADE CLEAR</div>
-<h1>Follow with<br><span class="gradient">your eyes open.</span></h1>
-<p class="hero-copy">A clearer view of your Instagram connections. Find accounts you follow that don't follow you back — privately, using your own data export.</p>
-<div class="hero-pills"><span>✧ No Instagram login</span><span>✧ No account password</span><span>✧ Browser-based</span></div>
+<div class="eyebrow"><span class="spark">✦</span> A PRIVATE TOOL FOR YOUR OWN DATA</div>
+<h1>Your connections.<br><span class="gradient">Made clear.</span></h1>
+<p class="hero-copy">See which accounts you follow that do not follow you back. GhostFollow reads your own Instagram data export in this browser — without asking you to log in to Instagram.</p>
+<div class="hero-pills"><span>● No Instagram password</span><span>● No account connection</span><span>● Browser-based comparison</span></div>
 </section>
 <section class="panel" id="uploadPanel">
-<div class="panel-top"><div><div class="section-kicker">01 / YOUR DATA</div><h2>Bring your Instagram export</h2><p class="sub">Upload the original ZIP file. No extracting, no selecting individual files.</p></div><div class="lock-orb" aria-hidden="true">⌁</div></div>
+<div class="panel-top"><div><div class="section-kicker">01 / YOUR DATA</div><h2>Bring your Instagram export</h2><p class="sub">Upload the original ZIP file. No extracting, no selecting individual files.</p></div><div class="lock-orb" aria-hidden="true">✓</div></div>
 <label class="drop" id="dropZone" for="zipFile"><div class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></div><strong>Drop your ZIP file here</strong><small>or <span class="browse">browse files</span> · ZIP only · up to 100 MB</small><small class="file-name" id="fileName"></small></label>
 <input id="zipFile" type="file" accept=".zip,application/zip" hidden>
-<div class="notice"><div class="notice-title"><span>♧</span> Privacy, by design</div><p>Your ZIP is read in this browser. GhostFollow does not upload it to a GhostFollow server, ask for your Instagram password, or log in to your account. The ZIP reader is loaded from a third-party CDN, so this is not a guarantee of zero risk.</p></div>
+<div class="notice"><div class="notice-title"><span>✓</span> Your file stays on this device</div><p>GhostFollow processes the ZIP inside your browser. The file is not intentionally sent to a GhostFollow server. We do not ask for your Instagram password, session cookies, or account login. The ZIP-reading library is loaded from jsDelivr, a third-party CDN, so this does not mean zero third-party risk.</p></div><div class="data-flow" aria-label="How your data is handled"><div><b>01</b><strong>You choose</strong><small>Your own ZIP export</small></div><span aria-hidden="true">→</span><div><b>02</b><strong>Your browser</strong><small>Lists are compared locally</small></div><span aria-hidden="true">→</span><div><b>03</b><strong>Your results</strong><small>Shown on this device</small></div></div>
 <label class="agree"><input type="checkbox" id="consent"><span>I confirm this is my own Instagram data export and agree to process its followers and following lists in this browser.</span></label>
 <button class="primary" id="analyze" disabled><span>Compare my connections</span><span aria-hidden="true">↗</span></button><div class="error" id="error" role="alert"></div>
 <p class="hint">Tip: In Instagram's download flow, choose <b>JSON</b> format and include <b>Followers and Following</b>.</p>
@@ -42,13 +42,13 @@
 <div class="result-panel"><div class="result-head"><div><div class="section-kicker">YOUR CONNECTIONS</div><h2>Not following you back</h2></div><div class="actions"><button class="secondary" id="downloadCsv">↓ Export CSV</button><button class="secondary" id="clear">Clear data</button></div></div><div class="search-wrap"><input class="search" id="search" type="search" placeholder="Search usernames…" aria-label="Search usernames"></div><div class="user-list" id="userList"></div></div>
 <p class="results-note">This is a snapshot of the export you uploaded, not a live Instagram check.</p>
 </section>
-<section class="info-grid" id="about">
+<section class="trust-section" aria-labelledby="trustTitle"><div class="trust-heading"><div class="section-kicker">TRANSPARENCY FIRST</div><h2 id="trustTitle">Know what happens to your data.</h2><p>We want you to understand the process before choosing a file.</p></div><div class="trust-points"><article><span>01</span><h3>No Instagram login</h3><p>Never enter your Instagram password, verification code, or session cookie into GhostFollow.</p></article><article><span>02</span><h3>No GhostFollow upload</h3><p>The selected ZIP is read locally by your browser. This site has no GhostFollow server endpoint for receiving your export.</p></article><article><span>03</span><h3>You stay in control</h3><p>Review the results on your device and use “Clear data” when you are finished. Only upload an export that belongs to you.</p></article></div><p class="trust-caveat">A website cannot promise zero risk. Your browser still loads this site from its host and the ZIP library from a third-party CDN. Use a trusted, updated browser and a device you control.</p></section><section class="info-grid" id="about">
 <article class="info-card"><div class="info-icon">✦</div><div class="section-kicker">ABOUT GHOSTFOLLOW</div><h3>Clarity, without the login.</h3><p>GhostFollow is an independent utility that compares the follower and following lists in an Instagram data export. It is designed to work locally in your browser.</p></article>
 <article class="info-card"><div class="info-icon">⌘</div><div class="section-kicker">HOW IT WORKS</div><h3>Your export. A simple comparison.</h3><p>Choose your Instagram JSON export ZIP. We read the relevant lists, compare usernames, and show accounts present in Following but absent from Followers.</p></article>
 <article class="info-card"><div class="info-icon">◌</div><div class="section-kicker">IMPORTANT LIMIT</div><h3>One export is one snapshot.</h3><p>GhostFollow cannot reliably tell who recently unfollowed you or show historical changes from a single export. Results can also be affected by the export's date and format.</p></article>
 </section>
 <section class="legal" id="legal"><div class="section-kicker">THE IMPORTANT DETAILS</div><h2>Privacy & legal</h2>
-<details><summary>Privacy notice</summary><p>File selection and comparison are performed in your browser. This site does not provide a GhostFollow backend for receiving your ZIP. Your browser may still contact the hosting provider and the third-party JSZip CDN to load the page and ZIP library. Avoid using a shared or untrusted device, and clear the results when finished.</p></details>
+<details><summary>Privacy notice</summary><p>File selection and comparison are performed in your browser. This site does not provide a GhostFollow backend for receiving your ZIP. The page loads from its hosting provider and the ZIP library is loaded from the third-party jsDelivr CDN; those services may receive normal connection information such as your IP address. Avoid shared or untrusted devices and clear the results when finished. No website can guarantee zero risk.</p></details>
 <details><summary>Terms of use</summary><p>Use GhostFollow only with data you are authorized to access, such as your own Instagram data export. You are responsible for choosing and handling your downloaded data. Do not use this tool to access another person's account or data without permission.</p></details>
 <details><summary>Accuracy & no guarantees</summary><p>Results are based only on the data contained in the ZIP you provide. They may be incomplete or outdated. GhostFollow is provided as-is, without guarantees of accuracy, availability, account safety, or fitness for a particular purpose. It does not change your Instagram account or automatically unfollow anyone.</p></details>
 <details><summary>Instagram / Meta disclaimer</summary><p>GhostFollow is an independent, unofficial tool. It is not affiliated with, endorsed by, sponsored by, or connected to Instagram or Meta. Instagram and Meta are trademarks of their respective owners. Their names are used only to describe the data format this tool can process.</p></details>
