@@ -18,7 +18,7 @@
 <span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 39V22a14 14 0 0 1 28 0v17l-7-5-7 5-7-5z"/><circle cx="19" cy="23" r="2"/><circle cx="29" cy="23" r="2"/></svg></span>
 <span>ghost<span class="brand-light">follow</span></span><span class="version">PRIVATE BY DESIGN</span>
 </a>
-<nav class="nav-right" aria-label="Main navigation"><a class="nav-tab active" href="#uploadPanel"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span> Tool</a><a class="nav-tab" href="#howItWorks"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span> How it works</a><a class="nav-tab" href="#about"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span> About</a><a class="nav-tab" href="#legal"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span> Privacy</a></nav>
+<nav class="nav-right" aria-label="Main navigation"><a class="nav-tab active" href="#uploadPanel"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span> Tool</a><a class="nav-tab" href="#downloadGuide"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span> How it works</a><a class="nav-tab" href="#about"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span> About</a><a class="nav-tab" href="#legal"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span> Privacy</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -35,6 +35,25 @@
 <label class="agree"><input type="checkbox" id="consent"><span>I am uploading my own Instagram data ZIP and agree to let this page check its follower and following lists.</span></label>
 <button class="primary" id="analyze" disabled><span class="button-icon">⇄</span><span>Find who doesn’t follow me back</span><span class="button-arrow" aria-hidden="true">→</span></button><div class="error" id="error" role="alert"></div>
 <p class="hint"><b>Tip:</b> When downloading your Instagram information, choose <b>JSON</b> and include <b>Followers and Following</b>.</p>
+</section>
+<section class="download-guide" id="downloadGuide" aria-labelledby="downloadGuideTitle">
+  <div class="guide-intro">
+    <div class="section-kicker">NEED HELP GETTING YOUR FILE?</div>
+    <h2 id="downloadGuideTitle">First, download your Instagram ZIP.</h2>
+    <p>Follow these steps in Instagram. The menu names may look a little different on your phone.</p>
+  </div>
+  <div class="guide-layout">
+    <div class="guide-steps">
+      <article class="guide-step"><span>01</span><div><h3>Open Accounts Center</h3><p>Open Instagram, go to your profile, tap the <b>☰ menu</b>, then choose <b>Accounts Center</b>. Some accounts may show <b>Meta Account</b>.</p></div></article>
+      <article class="guide-step"><span>02</span><div><h3>Find your download settings</h3><p>Tap <b>Your information and permissions</b>, then choose <b>Download your information</b> or <b>Export your information</b>.</p></div></article>
+      <article class="guide-step"><span>03</span><div><h3>Choose your Instagram account</h3><p>Tap <b>Download or transfer information</b> or <b>Create export</b>. Select the Instagram profile you want to check.</p></div></article>
+      <article class="guide-step"><span>04</span><div><h3>Choose only Followers and following</h3><p>Select <b>Some of your information</b>, then find <b>Followers and following</b> (usually under Connections).</p></div></article>
+      <article class="guide-step"><span>05</span><div><h3>Pick the right settings</h3><p>Choose <b>Download to device</b>, set the date range to <b>All time</b>, and choose <b>JSON</b> as the format.</p></div></article>
+      <article class="guide-step"><span>06</span><div><h3>Create and download your ZIP</h3><p>Tap <b>Create files</b> or <b>Start export</b>. Instagram will prepare your file and let you know when it is ready. Open the download area in Instagram and save the ZIP to your device.</p></div></article>
+      <article class="guide-step"><span>07</span><div><h3>Come back here and choose the ZIP</h3><p>Return to GhostFollow and select the ZIP file you downloaded. <b>Do not unzip it</b> — choose the original ZIP file.</p></div></article>
+    </div>
+    <aside class="guide-note"><div class="guide-note-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Your password stays with Instagram</h3><p>If Instagram asks you to confirm your identity while requesting your download, enter details only in Instagram's official app or website. <b>GhostFollow will never ask for your Instagram password or verification code.</b></p><p class="guide-small">The ZIP may take a while to prepare. When it is ready, download it from Instagram to your phone or computer.</p><a class="guide-link" href="#uploadPanel">Got my ZIP? Go to upload <span aria-hidden="true">→</span></a></aside>
+  </div>
 </section>
 <section class="results hidden" id="results" aria-live="polite">
 <div class="results-label">STEP 2 · YOUR RESULTS</div>
