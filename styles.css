@@ -32,3 +32,41 @@ body{font-size:15px;line-height:1.55;background:#fafafa}.wrap{width:min(1080px,c
 .info-card{padding:22px;border-radius:13px}.info-card h3{font-size:17px}.info-card p{font-size:13px;line-height:1.7}.info-icon{font-size:18px}.legal h2{font-size:28px}.legal summary{font-size:14px}.legal details p{font-size:13px;line-height:1.75}
 .foot{font-size:12px}.footer-brand{font-size:17px}.footer-links a{font-size:12px}.foot small{font-size:11px}
 @media(max-width:650px){.wrap{width:calc(100% - 28px)}.nav{margin-bottom:42px}.brand{font-size:19px}.hero h1{font-size:43px;letter-spacing:-1.2px}.hero-copy{font-size:14px}.panel{padding:19px}.panel h2{font-size:20px}.sub{font-size:12px}.notice p{font-size:12px}.data-flow strong{font-size:11px}.data-flow small{font-size:9px}.trust-section{padding:23px 16px}.trust-points p{font-size:12px}.info-card p{font-size:12px}}
+
+/* GhostFollow visual refinement: crisp Instagram-inspired interface */
+.nav-icon,.spark,.hero-pills svg,.notice-symbol,.info-icon svg,.footer-mark svg{display:inline-flex;align-items:center;justify-content:center}
+.nav-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spark svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+.hero-pills span{display:inline-flex;align-items:center;gap:7px}
+.hero-pills svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.notice{position:relative;background:#f7faf7;border:1px solid #d5e2d8;padding:18px 19px 17px 52px}
+.notice:before{content:"";position:absolute;left:18px;top:19px;width:22px;height:22px;border-radius:7px;background:#e5efe7}
+.notice-symbol{position:absolute;left:22px;top:22px;color:#365b46}
+.notice-symbol svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.notice-title{font-size:11px;letter-spacing:1px;font-weight:800;color:#365b46;margin:0 0 3px}
+.notice-lead{display:block;font-size:15px;line-height:1.45;color:#26372c;margin:0 0 6px}
+.notice p{font-size:12px;line-height:1.7;color:#5d6961}
+.info-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.footer-brand{display:flex;align-items:center;justify-content:center;gap:0;font-size:20px;letter-spacing:-.7px;color:#202820}
+.footer-brand>span:last-child{color:#365b46}
+.footer-mark{width:34px;height:34px;border-radius:11px;margin-right:9px;background:#365b46;display:inline-grid;place-items:center}
+.footer-mark svg{width:25px;height:25px;fill:#fff}
+.footer-mark svg circle{fill:#365b46}
+.footer-brand>span:last-child{font-weight:800}
+.foot{padding-top:29px}
+.hero{margin-bottom:34px}
+.panel{border-radius:15px}
+.nav-tab{border-radius:8px}
+.drop{border-width:1.5px}
+@media(min-width:900px){
+ .hero{max-width:820px}
+ .panel{max-width:790px}
+ .trust-section{padding:42px}
+}
+@media(max-width:650px){
+ .notice{padding:15px 14px 14px 45px}
+ .notice:before{left:13px;top:16px}
+ .notice-symbol{left:17px;top:19px}
+ .notice-lead{font-size:13px}
+ .notice p{font-size:11px}
+}
