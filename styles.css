@@ -293,3 +293,66 @@ main{display:flex;flex-direction:column;align-items:stretch;gap:0}
  .phone-scene:first-of-type{opacity:1;transform:none}
  .phone-progress span:first-child{background:#e1306c}
 }
+
+
+/* Refined animated phone walkthrough */
+.phone-stage{padding:17px 0 13px}
+.phone-frame{width:224px;height:398px;padding:8px;border:2px solid #77717f;border-radius:35px;background:linear-gradient(135deg,#38333f,#09090d 35%);box-shadow:0 22px 48px rgba(0,0,0,.48),inset 0 0 0 1px rgba(255,255,255,.12)}
+.phone-island{top:12px;width:72px;height:18px;background:#08080b}
+.phone-screen{border-radius:26px;background:#f6f5f7;color:#25232a}
+.phone-status{height:26px;padding:6px 12px 0;font-size:8px;color:#28242c}
+.phone-topbar{height:34px;padding:0 12px;background:#fff;border-bottom:1px solid #e8e5eb;color:#25232a}
+.phone-scene{inset:60px 0 0;padding:13px 12px;background:#f6f5f7;color:#25232a;opacity:0;animation:phoneScene 24s cubic-bezier(.45,0,.2,1) infinite;will-change:opacity,transform}
+.scene-one{animation-delay:0s}.scene-two{animation-delay:6s}.scene-three{animation-delay:12s}.scene-four{animation-delay:18s}
+@keyframes phoneScene{0%,3%{opacity:0;transform:translateY(10px)}5%,21%{opacity:1;transform:translateY(0)}25%,100%{opacity:0;transform:translateY(-8px)}}
+.ig-profile-head{display:flex;align-items:center;gap:8px;padding:3px 1px 12px}
+.ig-avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#feda75,#d62976,#4f5bd5);color:white;font-size:23px}
+.ig-profile-head b{display:block;font-size:10px}
+.ig-profile-head small{display:block;margin:1px 0 0;color:#77717e;font-size:8px}
+.ig-menu{margin-left:auto;font-size:18px}
+.ig-profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:0 -3px 14px}
+.ig-profile-grid i{height:34px;background:linear-gradient(135deg,#d7d2dc,#b8aebd)}
+.ig-profile-grid i:nth-child(2n){background:linear-gradient(135deg,#ead7df,#c6b2c8)}
+.ig-sheet{position:absolute;left:7px;right:7px;bottom:42px;padding:12px 9px 8px;border:1px solid #e9e5eb;border-radius:13px;background:#fff;box-shadow:0 6px 20px #28202b18}
+.ig-sheet>b{display:block;margin:0 2px 8px;font-size:11px}
+.ig-screen-title{display:flex;align-items:center;gap:10px;margin:0 0 17px;font-size:14px;color:#29252d}
+.ig-screen-title b{font-size:10px}
+.ig-meta-mark{margin:0 0 10px;color:#6650a5;font-size:13px;font-weight:850;letter-spacing:-.5px}
+.ig-screen-heading{display:block;margin:7px 0 14px;font-size:13px;line-height:1.35}
+.ig-row{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:7px 0;padding:11px 9px;border:1px solid #ebe8ee;border-radius:8px;background:#fff;color:#37323c;font-size:9px;line-height:1.3}
+.ig-row span{color:#8a8290;font-size:12px}
+.ig-selected{border-color:#d62976;background:#fff2f7;color:#9b2459;font-weight:750;box-shadow:0 0 0 1px #d6297615}
+.ig-description{margin:-6px 0 12px;color:#7a7480;font-size:8px;line-height:1.5}
+.ig-chip{display:inline-block;margin-top:5px;padding:5px 9px;border-radius:99px;background:#fbe5ef;color:#a42d64;font-size:8px;font-weight:750}
+.ig-setting{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:9px 0;padding:12px 9px;border:1px solid #ebe8ee;border-radius:8px;background:#fff;font-size:9px}
+.ig-setting span{color:#77717e}
+.ig-setting b{color:#5d3d89;font-size:9px}
+.ig-bottom-button{margin-top:18px;padding:11px;border-radius:99px;background:linear-gradient(100deg,#f77737,#d62976,#833ab4);color:white;text-align:center;font-size:10px;font-weight:800;box-shadow:0 5px 12px #d6297633}
+.ig-tap{position:absolute;z-index:2;width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:#d62976;box-shadow:0 0 0 5px #d6297640,0 2px 7px #0003;opacity:0;animation:tapPulse 6s ease-in-out infinite}
+.tap-one{left:62%;bottom:83px}
+.tap-two{right:45px;top:171px}
+.tap-three{left:65px;top:221px}
+.tap-four{right:62px;top:163px}
+.scene-one .ig-tap{animation-delay:1s}.scene-two .ig-tap{animation-delay:7s}.scene-three .ig-tap{animation-delay:13s}.scene-four .ig-tap{animation-delay:19s}
+@keyframes tapPulse{0%,13%,100%{opacity:0;transform:scale(.65)}18%{opacity:1;transform:scale(1.08)}23%{opacity:0;transform:scale(1.35)}}
+.ig-step-label{position:absolute;left:12px;right:12px;bottom:13px;display:block!important;margin:0!important;padding:7px 5px;border-radius:6px;background:#fbe5ef;color:#a32b65!important;text-align:center;font-size:7px!important;font-weight:850;letter-spacing:.65px}
+.phone-home{bottom:11px;width:55px;height:4px;background:#8b8490}
+.phone-progress{gap:6px;margin-top:1px}
+.phone-progress span{width:25px;height:4px;border-radius:9px;background:#514251}
+.phone-progress span:nth-child(1){animation:progressOne 24s linear infinite}
+.phone-progress span:nth-child(2){animation:progressTwo 24s linear infinite}
+.phone-progress span:nth-child(3){animation:progressThree 24s linear infinite}
+.phone-progress span:nth-child(4){animation:progressFour 24s linear infinite}
+@keyframes progressOne{0%,24.9%{background:#e1306c}25%,100%{background:#514251}}
+@keyframes progressTwo{0%,24.9%{background:#514251}25%,49.9%{background:#e1306c}50%,100%{background:#514251}}
+@keyframes progressThree{0%,49.9%{background:#514251}50%,74.9%{background:#e1306c}75%,100%{background:#514251}}
+@keyframes progressFour{0%,74.9%{background:#514251}75%,99.9%{background:#e1306c}100%{background:#514251}}
+@media(max-width:650px){.phone-frame{width:218px;height:386px}.phone-stage{padding:13px 0 10px}}
+@media(prefers-reduced-motion:reduce){
+ .phone-scene,.phone-progress span,.ig-tap,.demo-pulse{animation:none!important}
+ .phone-scene{display:none;opacity:0}
+ .scene-one{display:block;opacity:1;transform:none}
+ .phone-progress span{background:#514251}
+ .phone-progress span:first-child{background:#e1306c}
+ .scene-one .ig-tap{display:none}
+}
