@@ -304,3 +304,53 @@ body{
  .gf-cursor-ring,.gf-cursor-dot{display:none!important}
  .panel,.intro{animation:none}
 }
+
+
+/* GhostFollow — macOS Sonoma / liquid-glass interaction layer */
+:root{--gf-glass:rgba(30,27,40,.62);--gf-glass-strong:rgba(36,31,47,.78);--gf-glass-edge:rgba(255,255,255,.13);--gf-glass-highlight:rgba(255,255,255,.075);--gf-lilac:#d7c2ff;--gf-rose:#ff9fc5}
+html{scroll-behavior:smooth}
+body{
+ background-color:#090910;
+ background-image:
+  radial-gradient(ellipse at 8% 12%,rgba(125,83,205,.28),transparent 38%),
+  radial-gradient(ellipse at 91% 78%,rgba(231,75,139,.19),transparent 36%),
+  radial-gradient(ellipse at 52% -16%,rgba(84,49,112,.72),transparent 48%),
+  linear-gradient(145deg,#0b0a12 0%,#12101b 52%,#0b0a12 100%);
+ background-attachment:fixed;
+}
+.panel,.results,.guide-panel,.terms-panel{
+ background:linear-gradient(145deg,rgba(42,36,55,.78),rgba(22,20,31,.68));
+ border:1px solid var(--gf-glass-edge);
+ border-top-color:rgba(255,255,255,.2);
+ box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(255,255,255,.025);
+ backdrop-filter:blur(30px) saturate(155%);
+ -webkit-backdrop-filter:blur(30px) saturate(155%);
+}
+.panel:after,.results:after,.guide-panel:after,.terms-panel:after{
+ content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(120deg,rgba(255,255,255,.065),transparent 28%,transparent 72%,rgba(185,147,255,.045));
+}
+.panel,.results,.guide-panel,.terms-panel{position:relative;isolation:isolate}
+.top{border-bottom-color:rgba(255,255,255,.09)}
+.top-links{background:rgba(17,15,25,.58);border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 32px rgba(0,0,0,.18);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.tab.active{box-shadow:0 5px 18px rgba(225,48,108,.28),inset 0 1px 0 rgba(255,255,255,.2)}
+.drop{background:rgba(255,255,255,.035);border:1px dashed rgba(215,194,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.045);transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .28s,background .28s,box-shadow .28s}
+.drop:hover,.drop.over{transform:translateY(-3px) scale(1.006);border-color:rgba(255,159,197,.9);background:rgba(225,48,108,.085);box-shadow:0 14px 34px rgba(225,48,108,.1),inset 0 1px 0 rgba(255,255,255,.08)}
+.stats>div,.guide-step,.user{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.075);box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.search,.loading-panel{background:rgba(8,7,13,.48);border-color:rgba(255,255,255,.13);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.secondary{background:rgba(255,255,255,.065);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.primary{box-shadow:0 8px 24px rgba(225,48,108,.2),inset 0 1px 0 rgba(255,255,255,.25)}
+.primary:not(:disabled):hover{box-shadow:0 13px 32px rgba(225,48,108,.32),inset 0 1px 0 rgba(255,255,255,.3)}
+.intro h1{ text-shadow:0 8px 42px rgba(0,0,0,.18) }
+/* macOS-like pointer: crisp white arrow with a soft, delayed glass halo */
+.gf-cursor-ring,.gf-cursor-dot{position:fixed;left:0;top:0;z-index:99999;pointer-events:none;will-change:transform;opacity:0}
+.gf-cursor-ring{width:36px;height:36px;border:1px solid rgba(255,255,255,.52);border-radius:50%;background:rgba(235,225,255,.075);box-shadow:0 0 0 1px rgba(0,0,0,.22),0 5px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);transition:opacity .18s,width .22s cubic-bezier(.2,.8,.2,1),height .22s cubic-bezier(.2,.8,.2,1),background .22s,border-color .22s}
+.gf-cursor-dot{width:19px;height:25px;border-radius:0;background:#fff;clip-path:polygon(0 0,0 100%,28% 75%,48% 100%,62% 92%,43% 68%,82% 67%);filter:drop-shadow(1px 2px 1px rgba(0,0,0,.85));transform-origin:top left;transition:opacity .18s,filter .2s}
+.gf-cursor-ready .gf-cursor-ring,.gf-cursor-ready .gf-cursor-dot{opacity:1}
+.gf-cursor-ready,.gf-cursor-ready a,.gf-cursor-ready button,.gf-cursor-ready label,.gf-cursor-ready .drop{cursor:none!important}
+.gf-cursor-ready input,.gf-cursor-ready textarea{cursor:text!important}
+.gf-cursor-hover .gf-cursor-ring{width:48px;height:48px;border-color:rgba(215,194,255,.9);background:rgba(215,194,255,.13);box-shadow:0 0 28px rgba(177,142,255,.18),inset 0 1px 0 rgba(255,255,255,.24)}
+.gf-cursor-hover .gf-cursor-dot{filter:drop-shadow(1px 2px 2px rgba(0,0,0,.9)) brightness(1.08)}
+.gf-cursor-down .gf-cursor-ring{width:29px;height:29px;background:rgba(255,159,197,.22);border-color:#fff}
+@media(max-width:760px),(hover:none),(pointer:coarse){.gf-cursor-ring,.gf-cursor-dot{display:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gf-cursor-ring,.gf-cursor-dot{display:none!important}}
