@@ -354,3 +354,19 @@ body{
 .gf-cursor-down .gf-cursor-ring{width:29px;height:29px;background:rgba(255,159,197,.22);border-color:#fff}
 @media(max-width:760px),(hover:none),(pointer:coarse){.gf-cursor-ring,.gf-cursor-dot{display:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gf-cursor-ring,.gf-cursor-dot{display:none!important}}
+
+
+/* Minimal black macOS-inspired pointer — no circle or halo */
+.gf-cursor-ring{display:none!important}
+.gf-cursor-dot{
+ width:13px!important;height:17px!important;
+ background:#08080b!important;
+ border:1px solid rgba(255,255,255,.82);
+ border-radius:0!important;
+ clip-path:polygon(0 0,0 100%,29% 75%,48% 100%,63% 92%,44% 68%,84% 67%)!important;
+ filter:drop-shadow(0 1px 1px rgba(0,0,0,.8))!important;
+ transition:opacity .16s!important;
+}
+.gf-cursor-hover .gf-cursor-dot{filter:drop-shadow(0 1px 1px rgba(0,0,0,.8))!important}
+.gf-cursor-down .gf-cursor-dot{transform:scale(.94);transform-origin:top left}
+.gf-cursor-hover .gf-cursor-ring,.gf-cursor-down .gf-cursor-ring{display:none!important}
