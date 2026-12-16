@@ -193,3 +193,48 @@ footer{grid-column:1/-1}
  .terms-content p{font-size:13px;line-height:1.65}
  .terms-back{width:100%;max-width:none}
 }
+
+
+/* Final tab-row spacing and full-width Terms layout correction */
+.top-links{
+ width:100%;
+ max-width:520px;
+ gap:4px;
+ padding:4px;
+}
+.top-links .tab{
+ flex:1 1 0;
+ min-width:0;
+ padding:10px 8px;
+ text-align:center;
+ white-space:nowrap;
+}
+.terms-panel{
+ width:100%;
+ max-width:none;
+ justify-self:stretch;
+}
+@media(min-width:761px){
+ .app.terms-view .terms-panel{
+  width:100%;
+  max-width:none;
+  justify-self:stretch;
+ }
+}
+@media(max-width:760px){
+ .top-links{
+  width:100%;
+  max-width:100%;
+  gap:3px;
+  padding:4px;
+ }
+ .top-links .tab{
+  padding:10px 5px;
+  font-size:clamp(10px,2.7vw,12px);
+  letter-spacing:-.1px;
+ }
+ .app.terms-view .terms-panel{
+  width:100%;
+  max-width:100%;
+ }
+}
