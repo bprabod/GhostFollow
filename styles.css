@@ -122,3 +122,18 @@ footer{grid-column:1/-1}
 
 
 .developer-credit{margin:9px 0 0!important;color:#c9b6d2!important;font-size:12px!important;letter-spacing:.35px;font-weight:600}.developer-credit strong{color:#ff9bb9;font-weight:850}
+
+
+/* Keep results in normal document flow after analysis on desktop */
+@media(min-width:761px){
+ .app.has-results{height:auto;max-height:none;min-height:100svh;grid-template-rows:auto auto auto auto;align-content:start}
+ .app.has-results .results{grid-row:3;min-width:0}
+ .app.has-results footer{grid-row:4}
+}
+.user{min-width:0}
+.user a{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.tag{flex:none}
+@media(max-width:520px){
+ .user{align-items:flex-start;flex-wrap:wrap}
+ .user a{max-width:100%}
+}
