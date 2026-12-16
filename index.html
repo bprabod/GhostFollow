@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f7f9">
+<meta name="theme-color" content="#101014">
 <title>GhostFollow — Easy Instagram follower checker</title>
 <meta name="description" content="Find out which accounts you follow that do not follow you back. Upload your own Instagram data ZIP and check it in your browser.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237968c9'/%3E%3Cpath d='M18 47V28a14 14 0 0 1 28 0v19l-7-5-7 5-7-5z' fill='white'/%3E%3Ccircle cx='27' cy='29' r='2' fill='%237968c9'/%3E%3Ccircle cx='37' cy='29' r='2' fill='%238e63f7'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23c13584'/%3E%3Cpath d='M18 47V28a14 14 0 0 1 28 0v19l-7-5-7 5-7-5z' fill='white'/%3E%3Ccircle cx='27' cy='29' r='2' fill='%23f77737'/%3E%3Ccircle cx='37' cy='29' r='2' fill='%238e63f7'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./styles.css">
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
 </head>
@@ -15,10 +15,10 @@
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="#" aria-label="GhostFollow home">
-<span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 39V22a14 14 0 0 1 28 0v17l-7-5-7 5-7-5z"/><circle cx="19" cy="23" r="2"/><circle cx="29" cy="23" r="2"/></svg></span>
+<span class="mark instagram-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 39V22a14 14 0 0 1 28 0v17l-7-5-7 5-7-5z"/><circle cx="19" cy="23" r="2"/><circle cx="29" cy="23" r="2"/></svg></span>
 <span>ghost<span class="brand-light">follow</span></span><span class="version">PRIVATE BY DESIGN</span>
 </a>
-<nav class="nav-right" aria-label="Main navigation"><a class="nav-tab" href="#downloadGuide"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg></span> Guide</a><a class="nav-tab active" href="#uploadPanel"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></span> Upload</a><a class="nav-tab" href="#about"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span> About</a><a class="nav-tab" href="#legal"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span> Privacy</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark</span></button></nav>
+<nav class="nav-right" aria-label="Main navigation"><a class="nav-tab" href="#downloadGuide"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg></span> Guide</a><a class="nav-tab active" href="#uploadPanel"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></span> Upload</a><a class="nav-tab" href="#about"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span> About</a><a class="nav-tab" href="#legal"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span> Privacy</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -75,7 +75,7 @@
 <details><summary>Instagram / Meta disclaimer</summary><p>GhostFollow is an independent, unofficial tool. It is not affiliated with, endorsed by, sponsored by, or connected to Instagram or Meta. Instagram and Meta are trademarks of their respective owners. Their names are used only to describe the data format this tool can process.</p></details>
 </section>
 </main>
-<footer class="foot"><div class="footer-brand"><span class="footer-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 39V22a14 14 0 0 1 28 0v17l-7-5-7 5-7-5z"/><circle cx="19" cy="23" r="2"/><circle cx="29" cy="23" r="2"/></svg></span> ghost<span>follow</span></div><p>A simple way to check your list. GhostFollow is not part of Instagram or Meta.</p><div class="footer-links"><a href="#about">About</a><a href="#legal">Privacy & Terms</a><a href="#uploadPanel">Back to top ↑</a></div><small>© <span id="year">2026</span> GhostFollow · Independent utility</small></footer>
+<footer class="foot"><div class="footer-brand"><span class="footer-mark instagram-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 39V22a14 14 0 0 1 28 0v17l-7-5-7 5-7-5z"/><circle cx="19" cy="23" r="2"/><circle cx="29" cy="23" r="2"/></svg></span> ghost<span>follow</span></div><p>A simple way to check your list. GhostFollow is not part of Instagram or Meta.</p><div class="footer-links"><a href="#about">About</a><a href="#legal">Privacy & Terms</a><a href="#uploadPanel">Back to top ↑</a></div><small>© <span id="year">2026</span> GhostFollow · Independent utility</small></footer>
 </div>
 <script src="./app.js" defer></script>
 </body></html>
