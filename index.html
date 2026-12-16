@@ -16,12 +16,12 @@
 <p class="muted">Choose your original Instagram ZIP file. Don't unzip it.</p>
 <label class="drop" id="dropZone" for="zipFile"><strong>Choose ZIP file</strong><span>or drag and drop it here</span><small class="file-name" id="fileName"></small></label>
 <input id="zipFile" type="file" accept=".zip,application/zip" hidden>
-<label class="agree"><input type="checkbox" id="consent"><span>I confirm this is my own Instagram data export, agree to the Terms and Privacy Notice, and consent to temporarily upload this ZIP to private Supabase Storage for analysis.</span></label>
+<label class="agree"><input type="checkbox" id="consent"><span>I agree to the Terms &amp; Privacy Notice and allow temporary private upload of my own Instagram ZIP for analysis.</span></label>
 
 <button class="primary" id="analyze" disabled>Upload securely &amp; analyze</button>
 <div class="loading-panel hidden" id="loadingPanel" role="status" aria-live="polite"><div class="loading-top"><span class="spinner" aria-hidden="true"></span><b id="progressText">Preparing your ZIP…</b><strong id="progressPercent">0%</strong></div><progress id="progressBar" max="100" value="0"></progress><small>Your ZIP is private during processing. We try to delete it immediately after analysis; automatic cleanup is the backup.</small></div>
 <div class="error" id="error" role="alert"></div>
-<p class="hint">Export your Instagram information in <b>JSON or HTML</b> format and include <b>Followers and following</b>.</p>
+
 </section>
 <section class="terms-panel hidden" id="termsPanel" aria-labelledby="terms-title"><h2 id="terms-title">Terms &amp; Conditions and Privacy Notice</h2><p class="muted">Please read these terms before using GhostFollow.</p><article class="terms-content"><h3>1. Use and permission</h3><p>Only upload an Instagram data export that belongs to you or that you are authorized to use. GhostFollow does not ask for your Instagram password and is not affiliated with Instagram.</p><h3>2. What is uploaded</h3><p>The ZIP file is uploaded to a private Supabase Storage bucket for this analysis. Access is restricted by your temporary anonymous account. The app downloads the ZIP for analysis and does not publish it.</p><h3>3. Retention and deletion</h3><p>The app attempts to delete the ZIP as soon as analysis finishes, including when analysis fails. A server-side cleanup job is designed to remove any remaining ZIP within 24 hours of upload. This does not promise immediate erasure from backups or provider infrastructure.</p><h3>4. Results and history</h3><p>Analysis results are shown in your browser. The current app does not save analysis history. Usernames and ZIP contents are not stored in analysis history.</p><h3>5. Limitations and responsibility</h3><p>Results depend on the accuracy and date of the Instagram export. Do not use GhostFollow to access another person’s account or data without permission. Cloud services and internet transmission always carry some risk; no service can promise absolute security.</p><h3>6. Changes</h3><p>These notices may be updated as the service changes. Stop using the service if you do not agree.</p><button class="primary terms-back" id="termsBack" type="button">Back to Check list</button></article></section>
 <section class="guide-panel hidden" id="guidePanel" aria-labelledby="guide-title">
@@ -53,7 +53,7 @@
 </div>
 <p class="hint">This reflects the date your Instagram ZIP was created. It does not show historical unfollows.</p>
 </section>
-<footer><p>Your ZIP is uploaded to private Supabase Storage for analysis. It is deleted after processing where possible; a server cleanup job is designed to remove remaining files within 24 hours. GhostFollow does not save analysis history. Never enter your Instagram password here.</p><small>© <span id="year">2026</span> GhostFollow</small><p class="developer-credit">Developed by <strong>bprabod</strong></p></footer>
+<footer><small>© <span id="year">2026</span> GhostFollow</small><p class="developer-credit">Developed by <strong>bprabod</strong></p></footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" defer></script>
 <script src="./app.js" defer></script>
