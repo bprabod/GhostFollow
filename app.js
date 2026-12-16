@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),input=$("zipFile"),drop=$("dropZone"),analyze=$("analyze");
 let selectedFile=null,followersList=[],followingList=[],notFollowingBack=[],activeList="notBack",visibleRows=100,currentRunId=null,currentClient=null;
 const MAX_ZIP=50*1024*1024,MAX_FILES=5000,MAX_EXPANDED=100*1024*1024,MAX_ENTRY=25*1024*1024,MAX_RELATIONSHIPS=100000,BATCH_SIZE=500;
-const SUPABASE_URL="https://sntdiezekonakdpelijq.supabase.co",SUPABASE_KEY="sb_publishable_8tiGJt-NpbSXk_5Ecg0yZA_PCXueDHw";
+const SUPABASE_URL="https://sntdiezekonakdpelijq.supabase.co",SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNudGRpZXpla29uYWtkcGVsaWpxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNzMyODYsImV4cCI6MjExMjk0OTI4Nn0.HI_NSZmTZE6FleKFRsD6mi2Q8GB7K89GRze2UnU5qXs";
 let historyClient=null;
 function getClient(){if(!window.supabase||typeof window.supabase.createClient!=="function")throw new Error("Database library did not load. Refresh and try again.");if(!historyClient)historyClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return historyClient}
 const setText=(id,value)=>{const el=$(id);if(el)el.textContent=String(value)};
