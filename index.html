@@ -49,15 +49,8 @@
 </div>
 <p class="hint">This reflects the date your Instagram ZIP was created. It does not show historical unfollows.</p>
 </section>
-<section class="history-panel" id="historyPanel" aria-labelledby="history-title">
-<h2 id="history-title">Save your analysis history</h2>
-<p class="muted">Optional: sign in with email to save result counts to your private account. Your ZIP and usernames stay in this browser.</p>
-<div id="authSignedOut"><label class="history-label" for="historyEmail">Email address</label><div class="history-login"><input id="historyEmail" type="email" autocomplete="email" placeholder="you@example.com"><button class="secondary" id="sendMagicLink" type="button">Email me a sign-in link</button></div><p class="history-status" id="authStatus" role="status">No account needed to use the checker.</p></div>
-<div id="authSignedIn" class="hidden"><p class="history-status">Signed in as <strong id="signedInEmail"></strong></p><button class="secondary" id="signOut" type="button">Sign out</button><div class="history-list" id="historyList"></div></div>
-</section>
-<footer><p>Your ZIP is processed locally in your browser. If you sign in, only analysis counts, date and export format are sent to Supabase; ZIP files and usernames are never saved there. The ZIP reader and Supabase client load from third-party CDNs. Never enter your Instagram password here.</p><small>© <span id="year">2026</span> GhostFollow</small><p class="developer-credit">Developed by <strong>bprabod</strong></p></footer>
+<footer><p>Your ZIP is processed in your browser and is not uploaded to a GhostFollow server. The ZIP reader is loaded from a third-party CDN. Never enter your Instagram password here.</p><small>© <span id="year">2026</span> GhostFollow</small><p class="developer-credit">Developed by <strong>bprabod</strong></p></footer>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
 <script src="./app.js" defer></script>
 <script defer>document.addEventListener("DOMContentLoaded",()=>{const c=document.getElementById("checkTab"),g=document.getElementById("guideTab"),cp=document.getElementById("checkerPanel"),gp=document.getElementById("guidePanel"),intro=document.getElementById("intro"),res=document.getElementById("results");function showGuide(on){c.classList.toggle("active",!on);g.classList.toggle("active",on);c.setAttribute("aria-selected",String(!on));g.setAttribute("aria-selected",String(on));cp.classList.toggle("hidden",on);gp.classList.toggle("hidden",!on);intro.classList.toggle("hidden",on);if(on&&res)res.classList.add("hidden");}c.addEventListener("click",()=>showGuide(false));g.addEventListener("click",()=>showGuide(true));document.getElementById("backToCheck").addEventListener("click",()=>showGuide(false));});</script>
 </body></html>
