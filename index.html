@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101014">
 <title>GhostFollow — Instagram Follow Checker</title>
 <meta name="description" content="Compare your Instagram followers and following lists using your downloaded data ZIP.">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=20261216-1">
 </head>
 <body>
 <main class="app">
@@ -44,6 +44,6 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" defer></script>
-<script src="./app.js" defer></script>
+<script src="./app.js?v=20261216-1" defer></script>
 <script defer>document.addEventListener("DOMContentLoaded",()=>{const tabs=[["checkTab","checkerPanel"],["guideTab","guidePanel"],["termsTab","termsPanel"]];const intro=document.getElementById("intro"),results=document.getElementById("results");function showView(active){tabs.forEach(([tabId,panelId])=>{const tab=document.getElementById(tabId),selected=tabId===active;tab.classList.toggle("active",selected);tab.setAttribute("aria-selected",String(selected));document.getElementById(panelId).classList.toggle("hidden",!selected)});intro.classList.toggle("hidden",active!=="checkTab");document.querySelector(".app").classList.toggle("terms-view",active==="termsTab");if(active!=="checkTab"&&results)results.classList.add("hidden")}tabs.forEach(([tabId])=>document.getElementById(tabId).addEventListener("click",()=>showView(tabId)));document.getElementById("backToCheck").addEventListener("click",()=>showView("checkTab"));document.getElementById("termsBack").addEventListener("click",()=>showView("checkTab"))});</script>
 </body></html>
