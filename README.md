@@ -1,32 +1,33 @@
 # GhostFollow
 
-A browser-only Instagram non-follow-back checker.
+A browser-only checker that finds accounts you follow that do not follow you back.
 
-## How it works
-1. In Instagram's Accounts Center, request a download of your information.
-2. Choose **JSON** format and include **Followers and Following**.
-3. Upload the original ZIP file to GhostFollow.
-4. GhostFollow reads the follower/following JSON files from the ZIP in your browser and compares the lists.
+## Correct comparison
+Not following you back = Following minus Followers.
+- Following is the set of accounts the Instagram account owner follows.
+- Followers is the set of accounts following the Instagram account owner.
+- Results contain usernames present in Following and absent from Followers.
 
-## Privacy design
-- No Instagram password or login is requested.
-- The ZIP contents are processed locally in the browser; this app does not send the ZIP to a GhostFollow backend.
-- No database or account system is used.
-- Users should upload only their own Instagram export.
+## Use
+1. In Instagram Accounts Center, request a download of your information.
+2. Include Followers and following and select All time.
+3. Choose JSON or HTML and download the original ZIP.
+4. Upload that single ZIP to GhostFollow. Do not extract it.
 
-The page loads JSZip from cdnjs to read ZIP archives. The archive contents are not sent to that CDN.
+The parser recognizes numbered follower parts and following files nested in export folders. If both complete JSON and HTML exports are present, JSON is used; formats are never mixed.
 
-## Supported export
-Instagram data export in JSON format containing:
-- `followers_and_following/followers_1.json` (also supports numbered follower parts)
-- `followers_and_following/following.json`
+## Privacy
+- No Instagram password, login, cookies, or private-account scraping.
+- ZIP parsing and comparison happen in the current browser tab.
+- The ZIP file itself is not sent to a GhostFollow backend; there is no GhostFollow database.
+- JSZip is loaded from a CDN. The library runs in the local browser; the archive is not uploaded to the CDN.
+- Use only your own Instagram export. Do not share your ZIP with other people or upload it to unknown services.
 
-The app searches the archive by filename, so it can also handle exports with an extra parent folder.
+## Limits
+- Results reflect the date and scope of the export.
+- One export cannot identify historical unfollow events.
+- Instagram may change export formats; if parsing fails, create a fresh export and check that both lists were included.
+- The project has not been verified against every Instagram export variation. Test with your own export locally before relying on results.
 
-## Important limitations
-- Results show accounts in the supplied export that the user follows but that are not in the supplied follower list.
-- This does not identify historical unfollows. Historical changes require comparing separate exports over time.
-- Export structure can change; use a recent Instagram JSON export.
-
-## Run locally
-Open `index.html` in a modern browser. For deployment, publish the repository with GitHub Pages.
+## Development
+Open index.html in a modern browser or serve the repository with a local static web server. GitHub Pages can host the static files; no backend is required.
