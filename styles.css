@@ -370,3 +370,49 @@ body{
 .gf-cursor-hover .gf-cursor-dot{filter:drop-shadow(0 1px 1px rgba(0,0,0,.8))!important}
 .gf-cursor-down .gf-cursor-dot{transform:scale(.94);transform-origin:top left}
 .gf-cursor-hover .gf-cursor-ring,.gf-cursor-down .gf-cursor-ring{display:none!important}
+
+
+/* Terms tab — full-viewport animated aurora backdrop */
+.app.terms-view::before,
+.app.terms-view::after{
+ content:"";
+ position:fixed;
+ inset:-22%;
+ z-index:-1;
+ pointer-events:none;
+ border-radius:50%;
+ will-change:transform;
+}
+.app.terms-view::before{
+ background:
+  radial-gradient(ellipse at 18% 28%,rgba(155,93,229,.30),transparent 34%),
+  radial-gradient(ellipse at 76% 34%,rgba(225,48,108,.23),transparent 32%),
+  radial-gradient(ellipse at 54% 82%,rgba(91,111,210,.20),transparent 36%);
+ filter:blur(34px);
+ animation:termsAuroraDrift 24s ease-in-out infinite alternate;
+}
+.app.terms-view::after{
+ background:
+  radial-gradient(ellipse at 72% 72%,rgba(255,122,89,.13),transparent 30%),
+  radial-gradient(ellipse at 24% 76%,rgba(197,162,255,.16),transparent 34%);
+ filter:blur(48px);
+ animation:termsAuroraFloat 31s ease-in-out infinite alternate;
+}
+.app.terms-view .terms-panel{
+ background:linear-gradient(135deg,rgba(35,30,47,.76),rgba(17,15,26,.72));
+ border-color:rgba(255,255,255,.15);
+ box-shadow:0 28px 90px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10);
+}
+@keyframes termsAuroraDrift{
+ 0%{transform:translate3d(-3%, -2%, 0) rotate(-5deg) scale(1)}
+ 50%{transform:translate3d(3%, 2%, 0) rotate(4deg) scale(1.08)}
+ 100%{transform:translate3d(-1%, 4%, 0) rotate(8deg) scale(1.02)}
+}
+@keyframes termsAuroraFloat{
+ 0%{transform:translate3d(4%, 2%, 0) rotate(5deg) scale(1.02)}
+ 50%{transform:translate3d(-3%, -3%, 0) rotate(-4deg) scale(1.1)}
+ 100%{transform:translate3d(2%, -1%, 0) rotate(3deg) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .app.terms-view::before,.app.terms-view::after{animation:none}
+}
