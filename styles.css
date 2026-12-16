@@ -477,3 +477,11 @@ a,button,label,.drop,.secondary,.tab,.list-tab{cursor:pointer}
  html{scroll-behavior:auto}
  .brand-mark,.drop:hover,.primary:not(:disabled):hover{animation:none!important;transition:none!important}
 }
+
+
+/* Let the page canvas grow with long analysis results on desktop. */
+@media(min-width:761px){
+ html:has(body.analysis-expanded),
+ html:has(body.analysis-expanded) body{height:auto;min-height:100%;}
+ body.analysis-expanded{height:auto;min-height:100svh;background-attachment:scroll;}
+}
