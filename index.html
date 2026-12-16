@@ -10,15 +10,18 @@
 <body>
 <main class="app">
 <header class="top"><a class="brand" href="./" aria-label="GhostFollow home"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gfLogo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a52"/><stop offset=".52" stop-color="#e1306c"/><stop offset="1" stop-color="#9b5de5"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gfLogo)"/><path d="M32 18a11 11 0 1 0 2 11h-9v-6h16v3a17 17 0 1 1-4-11z" fill="#fff"/></svg><span class="brand-word">ghost<span>follow</span></span></a><nav class="top-links" aria-label="Main sections"><button class="tab active" id="checkTab" type="button" aria-selected="true">Check list</button><button class="tab" id="guideTab" type="button" aria-selected="false">How to get ZIP</button></nav></header>
-<section class="intro" id="intro"><p class="eyebrow">INSTAGRAM FOLLOW CHECKER</p><h1>Who doesn't<br><span>follow you back?</span></h1><p class="sub">Upload your Instagram data ZIP. We'll compare your followers and following lists in this browser.</p></section>
+<section class="intro" id="intro"><p class="eyebrow">INSTAGRAM FOLLOW CHECKER</p><h1>Who doesn't<br><span>follow you back?</span></h1><p class="sub">Upload your Instagram data ZIP securely. We'll compare your followers and following lists.</p></section>
 <section class="panel" id="checkerPanel" aria-labelledby="upload-title">
 <h2 id="upload-title">Check your list</h2>
 <p class="muted">Choose your original Instagram ZIP file. Don't unzip it.</p>
 <label class="drop" id="dropZone" for="zipFile"><strong>Choose ZIP file</strong><span>or drag and drop it here</span><small class="file-name" id="fileName"></small></label>
 <input id="zipFile" type="file" accept=".zip,application/zip" hidden>
-<label class="agree"><input type="checkbox" id="consent"><span>This is my own Instagram data export.</span></label>
+<label class="agree"><input type="checkbox" id="consent"><span>I confirm this is my own Instagram data export.</span></label>
+<label class="agree"><input type="checkbox" id="cloudConsent"><span>I agree to the Terms and Privacy Notice and consent to temporarily upload this ZIP to private Supabase Storage for analysis.</span></label>
+<details class="policy"><summary>Terms &amp; Conditions and Privacy Notice</summary><div><b>Use and permission</b><p>Only upload an Instagram data export that belongs to you or that you are authorized to use. GhostFollow does not ask for your Instagram password and is not affiliated with Instagram.</p><b>What is uploaded</b><p>The ZIP file is uploaded to a private Supabase Storage bucket for this analysis. Access is restricted by your temporary anonymous account. The app downloads the ZIP for analysis and does not publish it.</p><b>Retention and deletion</b><p>The app attempts to delete the ZIP as soon as analysis finishes, including when analysis fails. A server-side cleanup job is designed to remove any remaining ZIP within 24 hours of upload. This does not promise immediate erasure from backups or provider infrastructure.</p><b>Results and history</b><p>Analysis results are shown in your browser. If you separately opt in to history, only counts and export format are saved; usernames and ZIP contents are not stored in analysis history.</p><b>Limitations and responsibility</b><p>Results depend on the accuracy and date of the Instagram export. Do not use GhostFollow to access another person’s account or data without permission. Cloud services and internet transmission always carry some risk; no service can promise absolute security.</p><b>Changes</b><p>These notices may be updated as the service changes. Stop using the service if you do not agree.</p></div></details>
 <label class="agree"><input type="checkbox" id="saveHistory"><span>Optionally save my analysis counts to private history (no usernames or ZIP).</span></label>
-<button class="primary" id="analyze" disabled>Find who doesn't follow me back</button>
+<button class="primary" id="analyze" disabled>Upload securely &amp; analyze</button>
+<div class="loading-panel hidden" id="loadingPanel" role="status" aria-live="polite"><div class="loading-top"><span class="spinner" aria-hidden="true"></span><b id="progressText">Preparing your ZIP…</b><strong id="progressPercent">0%</strong></div><progress id="progressBar" max="100" value="0"></progress><small>Your ZIP is private during processing. We try to delete it immediately after analysis; automatic cleanup is the backup.</small></div>
 <div class="error" id="error" role="alert"></div>
 <p class="hint">Export your Instagram information in <b>JSON or HTML</b> format and include <b>Followers and following</b>.</p>
 </section>
@@ -51,7 +54,7 @@
 </div>
 <p class="hint">This reflects the date your Instagram ZIP was created. It does not show historical unfollows.</p>
 </section>
-<footer><p>Your ZIP and usernames are processed in your browser and are never uploaded. If you opt in, only follower/following counts and export format are saved to your private Supabase history. The ZIP reader and database client load from third-party CDNs. Never enter your Instagram password here.</p><small>© <span id="year">2026</span> GhostFollow</small><p class="developer-credit">Developed by <strong>bprabod</strong></p></footer>
+<footer><p>Your ZIP is uploaded to private Supabase Storage for analysis. It is deleted after processing where possible; a server cleanup job is designed to remove remaining files within 24 hours. If you opt in, only counts and export format are saved to private history. Never enter your Instagram password here.</p><small>© <span id="year">2026</span> GhostFollow</small><p class="developer-credit">Developed by <strong>bprabod</strong></p></footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" defer></script>
 <script src="./app.js" defer></script>
