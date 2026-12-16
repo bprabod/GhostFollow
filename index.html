@@ -17,6 +17,7 @@
 <label class="drop" id="dropZone" for="zipFile"><strong>Choose ZIP file</strong><span>or drag and drop it here</span><small class="file-name" id="fileName"></small></label>
 <input id="zipFile" type="file" accept=".zip,application/zip" hidden>
 <label class="agree"><input type="checkbox" id="consent"><span>This is my own Instagram data export.</span></label>
+<label class="agree"><input type="checkbox" id="saveHistory"><span>Optionally save my analysis counts to private history (no usernames or ZIP).</span></label>
 <button class="primary" id="analyze" disabled>Find who doesn't follow me back</button>
 <div class="error" id="error" role="alert"></div>
 <p class="hint">Export your Instagram information in <b>JSON or HTML</b> format and include <b>Followers and following</b>.</p>
@@ -36,6 +37,7 @@
 </section>
 <section class="results hidden" id="results" aria-live="polite">
 <h2>Your results</h2>
+<p class="hint" id="historyStatus" role="status">History is optional. Your ZIP and usernames stay in this browser.</p>
 <div class="stats">
 <div><span>FOLLOWERS</span><b id="followersCount">0</b></div>
 <div><span>FOLLOWING</span><b id="followingCount">0</b></div>
@@ -49,8 +51,9 @@
 </div>
 <p class="hint">This reflects the date your Instagram ZIP was created. It does not show historical unfollows.</p>
 </section>
-<footer><p>Your ZIP is processed in your browser and is not uploaded to a GhostFollow server. The ZIP reader is loaded from a third-party CDN. Never enter your Instagram password here.</p><small>© <span id="year">2026</span> GhostFollow</small><p class="developer-credit">Developed by <strong>bprabod</strong></p></footer>
+<footer><p>Your ZIP and usernames are processed in your browser and are never uploaded. If you opt in, only follower/following counts and export format are saved to your private Supabase history. The ZIP reader and database client load from third-party CDNs. Never enter your Instagram password here.</p><small>© <span id="year">2026</span> GhostFollow</small><p class="developer-credit">Developed by <strong>bprabod</strong></p></footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" defer></script>
 <script src="./app.js" defer></script>
 <script defer>document.addEventListener("DOMContentLoaded",()=>{const c=document.getElementById("checkTab"),g=document.getElementById("guideTab"),cp=document.getElementById("checkerPanel"),gp=document.getElementById("guidePanel"),intro=document.getElementById("intro"),res=document.getElementById("results");function showGuide(on){c.classList.toggle("active",!on);g.classList.toggle("active",on);c.setAttribute("aria-selected",String(!on));g.setAttribute("aria-selected",String(on));cp.classList.toggle("hidden",on);gp.classList.toggle("hidden",!on);intro.classList.toggle("hidden",on);if(on&&res)res.classList.add("hidden");}c.addEventListener("click",()=>showGuide(false));g.addEventListener("click",()=>showGuide(true));document.getElementById("backToCheck").addEventListener("click",()=>showGuide(false));});</script>
 </body></html>
