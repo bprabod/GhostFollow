@@ -238,3 +238,8 @@ footer{grid-column:1/-1}
   max-width:100%;
  }
 }
+
+/* Export actions wrap cleanly on narrow screens */
+.actions{flex-wrap:wrap;justify-content:flex-end}
+.actions .secondary{flex:1 1 auto;white-space:nowrap}
+@media(max-width:520px){.actions{justify-content:stretch}.actions .secondary{min-width:calc(50% - 8px)}}
