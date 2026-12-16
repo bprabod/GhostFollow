@@ -157,3 +157,39 @@ footer{grid-column:1/-1}
 .terms-content p{font-size:13px;line-height:1.7;color:#bcb6c5;margin:0}
 .terms-back{display:block;max-width:300px;margin:26px auto 0}
 @media(max-width:760px){.terms-panel{width:100%;padding:19px}.terms-content h3{margin-top:17px}.terms-content p{font-size:12px}}
+
+
+/* Terms tab: let the legal content determine page height instead of the
+   fixed-height checker grid, so text and the back button never get clipped. */
+@media(min-width:761px){
+ .app.terms-view{
+  height:auto;
+  max-height:none;
+  min-height:100svh;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  align-content:start;
+  row-gap:18px;
+ }
+ .app.terms-view .top{grid-row:1}
+ .app.terms-view .terms-panel{
+  grid-row:2;
+  align-self:start;
+  width:min(760px,100%);
+  max-width:760px;
+  min-width:0;
+  margin:0 auto;
+ }
+ .app.terms-view footer{grid-row:3}
+}
+.terms-panel{min-width:0;overflow-wrap:anywhere}
+.terms-content{width:100%;max-width:100%}
+.terms-content p{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .app.terms-view{min-height:100svh}
+ .app.terms-view .terms-panel{width:100%;max-width:100%;margin:0}
+ .terms-panel{padding:clamp(16px,4vw,22px)}
+ .terms-panel h2{line-height:1.25;overflow-wrap:break-word}
+ .terms-content h3{font-size:13px}
+ .terms-content p{font-size:13px;line-height:1.65}
+ .terms-back{width:100%;max-width:none}
+}
