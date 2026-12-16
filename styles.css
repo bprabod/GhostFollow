@@ -113,3 +113,9 @@ footer{grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* Prevent the final punctuation in the hero headline from being clipped */
+.intro h1{letter-spacing:-2px;padding-right:.12em;overflow:visible}
+.intro h1 span{display:inline-block;padding-right:.08em}
+@media(min-width:761px){.intro h1{font-size:clamp(38px,4.35vw,55px);letter-spacing:-1.9px}}
