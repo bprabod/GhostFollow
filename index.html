@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101014">
 <title>GhostFollow — Instagram Follow Checker</title>
 <meta name="description" content="Compare your Instagram followers and following lists using your downloaded data ZIP.">
-<link rel="stylesheet" href="./styles.css?v=20261216-1">
+<link rel="stylesheet" href="./styles.css?v=20261216-2">
 </head>
 <body>
 <main class="app">
@@ -46,4 +46,24 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" defer></script>
 <script src="./app.js?v=20261216-4" defer></script>
 <script defer>document.addEventListener("DOMContentLoaded",()=>{const tabs=[["checkTab","checkerPanel"],["guideTab","guidePanel"],["termsTab","termsPanel"]];const intro=document.getElementById("intro"),results=document.getElementById("results");function showView(active){tabs.forEach(([tabId,panelId])=>{const tab=document.getElementById(tabId),selected=tabId===active;tab.classList.toggle("active",selected);tab.setAttribute("aria-selected",String(selected));document.getElementById(panelId).classList.toggle("hidden",!selected)});intro.classList.toggle("hidden",active!=="checkTab");document.querySelector(".app").classList.toggle("terms-view",active==="termsTab");if(active!=="checkTab"&&results)results.classList.add("hidden")}tabs.forEach(([tabId])=>document.getElementById(tabId).addEventListener("click",()=>showView(tabId)));document.getElementById("backToCheck").addEventListener("click",()=>showView("checkTab"));document.getElementById("termsBack").addEventListener("click",()=>showView("checkTab"))});</script>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  if(!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const ring=document.createElement("div"),dot=document.createElement("div");
+  ring.className="gf-cursor-ring";dot.className="gf-cursor-dot";
+  ring.setAttribute("aria-hidden","true");dot.setAttribute("aria-hidden","true");
+  document.body.append(ring,dot);document.body.classList.add("gf-cursor-ready");
+  let x=-100,y=-100,rx=-100,ry=-100,raf=0;
+  const move=e=>{x=e.clientX;y=e.clientY;dot.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;if(!raf)raf=requestAnimationFrame(()=>{rx+=(x-rx)*.28;ry+=(y-ry)*.28;ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;raf=0;if(Math.abs(x-rx)+Math.abs(y-ry)>0.5)moveFrame()})};
+  const moveFrame=()=>{if(raf)return;raf=requestAnimationFrame(()=>{rx+=(x-rx)*.28;ry+=(y-ry)*.28;ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;raf=0;if(Math.abs(x-rx)+Math.abs(y-ry)>0.5)moveFrame()})};
+  window.addEventListener("pointermove",move,{passive:true});
+  window.addEventListener("pointerdown",()=>document.body.classList.add("gf-cursor-down"));
+  window.addEventListener("pointerup",()=>document.body.classList.remove("gf-cursor-down"));
+  document.addEventListener("pointerover",e=>{if(e.target.closest("a,button,label,.drop,[role=button]"))document.body.classList.add("gf-cursor-hover")});
+  document.addEventListener("pointerout",e=>{if(e.target.closest("a,button,label,.drop,[role=button]"))document.body.classList.remove("gf-cursor-hover")});
+  window.addEventListener("blur",()=>document.body.classList.remove("gf-cursor-down","gf-cursor-hover"));
+});
+</script>
+
 </body></html>
