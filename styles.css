@@ -467,3 +467,13 @@ body{
 @media(prefers-reduced-motion:reduce){
  .app.terms-view::before,.app.terms-view::after{animation:none}
 }
+
+
+/* Restore the native OS pointer for crisp, hardware-accelerated tracking */
+html,body,a,button,label,.drop{cursor:auto}
+a,button,label,.drop,.secondary,.tab,.list-tab{cursor:pointer}
+.gf-cursor-ring,.gf-cursor-dot{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .brand-mark,.drop:hover,.primary:not(:disabled):hover{animation:none!important;transition:none!important}
+}
