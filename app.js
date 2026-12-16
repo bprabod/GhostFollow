@@ -53,26 +53,57 @@ async function inspectZip(file,onProgress){
  return{followers,following,format,followerFiles:fp.length,followingFiles:np.length,unreadable:0,conflicts:0,followersSourceRecords:fdata.sourceRecords,followingSourceRecords:ndata.sourceRecords,followersDuplicates:fdata.duplicates,followingDuplicates:ndata.duplicates,fileDetails:{followers:fdata.files,following:ndata.files}};
 }
 async function createSession(){const client=getClient(),current=await client.auth.getSession();if(current.error)throw current.error;let session=current.data.session;if(!session){const created=await client.auth.signInAnonymously();if(created.error)throw created.error;session=created.data.session}if(!session?.user||!session.access_token)throw new Error("Could not start a secure session. Enable Anonymous Sign-Ins in Supabase.");return{client,session}}
-async function fetchAllRelationshipRows(client,runId){
- const pageSize=1000,all=[];for(let from=0;;from+=pageSize){const result=await client.from("ghostfollow_relationships").select("list_type,username").eq("run_id",runId).order("list_type").order("username").range(from,from+pageSize-1);if(result.error)throw result.error;all.push(...result.data);if(result.data.length<pageSize)break}return all;
+async function fetchAllNames(client,table,runId){
+ const pageSize=1000,all=[];
+ for(let from=0;;from+=pageSize){
+  const result=await client.from(table).select("username").eq("run_id",runId).order("username").range(from,from+pageSize-1);
+  if(result.error)throw result.error;
+  all.push(...result.data.map(row=>row.username));
+  if(result.data.length<pageSize)break;
+ }
+ return all;
 }
 function sameStringArray(a,b){return a.length===b.length&&a.every((value,index)=>value===b[index])}
 async function saveAndAnalyze(client,userId,parsed,onProgress){
- const created=await client.from("ghostfollow_runs").insert({user_id:userId,export_format:parsed.format}).select("id").single();if(created.error)throw created.error;const runId=created.data.id;
+ const created=await client.from("ghostfollow_runs").insert({user_id:userId,export_format:parsed.format}).select("id").single();
+ if(created.error)throw created.error;
+ const runId=created.data.id;
  try{
-  const rows=[...parsed.followers.map(username=>({run_id:runId,list_type:"followers",username})),...parsed.following.map(username=>({run_id:runId,list_type:"following",username}))];
-  for(let offset=0;offset<rows.length;offset+=BATCH_SIZE){const batch=rows.slice(offset,offset+BATCH_SIZE),inserted=await client.from("ghostfollow_relationships").insert(batch);if(inserted.error)throw inserted.error;onProgress(50+Math.round(((offset+batch.length)/rows.length)*25))}
-  const stored=await fetchAllRelationshipRows(client,runId),storedFollowers=stored.filter(row=>row.list_type==="followers").map(row=>row.username).sort(),storedFollowing=stored.filter(row=>row.list_type==="following").map(row=>row.username).sort();
-  if(stored.length!==rows.length||!sameStringArray(storedFollowers,parsed.followers)||!sameStringArray(storedFollowing,parsed.following))throw new Error("Database verification failed: the saved usernames do not exactly match the ZIP data. No result was accepted.");
+  const saveList=async(table,names,baseProgress)=>{
+   for(let offset=0;offset<names.length;offset+=BATCH_SIZE){
+    const batch=names.slice(offset,offset+BATCH_SIZE).map(username=>({run_id:runId,username}));
+    const inserted=await client.from(table).insert(batch);
+    if(inserted.error)throw inserted.error;
+    const fraction=names.length?(offset+batch.length)/names.length:1;
+    onProgress(baseProgress+Math.round(fraction*12));
+   }
+  };
+  await saveList("ghostfollow_followers",parsed.followers,50);
+  await saveList("ghostfollow_following",parsed.following,63);
+  const [storedFollowers,storedFollowing]=await Promise.all([
+   fetchAllNames(client,"ghostfollow_followers",runId),
+   fetchAllNames(client,"ghostfollow_following",runId)
+  ]);
+  if(!sameStringArray(storedFollowers,parsed.followers)||!sameStringArray(storedFollowing,parsed.following))
+   throw new Error("Database verification failed: the separate Followers and Following tables do not exactly match the ZIP data. No result was accepted.");
   onProgress(82);
   const followerSet=new Set(parsed.followers),localNotBack=parsed.following.filter(name=>!followerSet.has(name)).sort();
-  const result=await client.rpc("get_ghostfollow_results",{p_run_id:runId});if(result.error)throw result.error;const data=result.data;
-  if(!data||!Array.isArray(data.followers)||!Array.isArray(data.following)||!Array.isArray(data.notFollowingBack))throw new Error("PostgreSQL returned an invalid analysis result.");
+  const result=await client.rpc("get_ghostfollow_results",{p_run_id:runId});
+  if(result.error)throw result.error;
+  const data=result.data;
+  if(!data||!Array.isArray(data.followers)||!Array.isArray(data.following)||!Array.isArray(data.notFollowingBack))
+   throw new Error("PostgreSQL returned an invalid analysis result.");
   const dbFollowers=[...data.followers].sort(),dbFollowing=[...data.following].sort(),dbNotBack=[...data.notFollowingBack].sort();
-  if(!sameStringArray(dbFollowers,parsed.followers)||!sameStringArray(dbFollowing,parsed.following)||!sameStringArray(dbNotBack,localNotBack))throw new Error("Independent accuracy check failed: PostgreSQL results differ from the ZIP comparison. No result was accepted.");
-  if(Number(data.followersCount)!==parsed.followers.length||Number(data.followingCount)!==parsed.following.length||Number(data.notFollowingBackCount)!==localNotBack.length)throw new Error("PostgreSQL count verification failed. No result was accepted.");
-  onProgress(95);return{runId,data,verification:{storedRows:stored.length,followers:storedFollowers.length,following:storedFollowing.length,notFollowingBack:localNotBack.length,verified:true}};
- }catch(error){await client.from("ghostfollow_runs").delete().eq("id",runId);throw error}
+  if(!sameStringArray(dbFollowers,parsed.followers)||!sameStringArray(dbFollowing,parsed.following)||!sameStringArray(dbNotBack,localNotBack))
+   throw new Error("Independent accuracy check failed: PostgreSQL results differ from the ZIP comparison. No result was accepted.");
+  if(Number(data.followersCount)!==parsed.followers.length||Number(data.followingCount)!==parsed.following.length||Number(data.notFollowingBackCount)!==localNotBack.length)
+   throw new Error("PostgreSQL count verification failed. No result was accepted.");
+  onProgress(95);
+  return{runId,data,verification:{storedRows:storedFollowers.length+storedFollowing.length,followers:storedFollowers.length,following:storedFollowing.length,notFollowingBack:localNotBack.length,verified:true}};
+ }catch(error){
+  await client.from("ghostfollow_runs").delete().eq("id",runId);
+  throw error;
+ }
 }
 function resetResults(){followersList=[];followingList=[];notFollowingBack=[];activeList="notBack";document.querySelectorAll(".list-tab").forEach(tab=>{const on=tab.dataset.list==="notBack";tab.classList.toggle("active",on);tab.setAttribute("aria-selected",String(on))});$("results").classList.add("hidden");document.querySelector(".app").classList.remove("has-results");$("search").value="";["followersCount","followingCount","notBackCount"].forEach(id=>setText(id,"0"));$("userList").replaceChildren();visibleRows=100;currentRunId=null}
 function updateButton(){analyze.disabled=!(selectedFile&&$("consent").checked)}
