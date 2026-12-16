@@ -243,3 +243,64 @@ footer{grid-column:1/-1}
 .actions{flex-wrap:wrap;justify-content:flex-end}
 .actions .secondary{flex:1 1 auto;white-space:nowrap}
 @media(max-width:520px){.actions{justify-content:stretch}.actions .secondary{min-width:calc(50% - 8px)}}
+
+
+/* GhostFollow macOS-inspired desktop polish */
+:root{--gf-glass:rgba(29,25,36,.76);--gf-line:rgba(255,255,255,.09);--gf-lilac:#c5a2ff;--gf-pink:#ff8fb8}
+body{
+ background:
+  radial-gradient(ellipse at 12% 18%,rgba(131,58,180,.19),transparent 36%),
+  radial-gradient(ellipse at 88% 76%,rgba(225,48,108,.14),transparent 34%),
+  radial-gradient(ellipse at 52% -20%,#49264e 0,transparent 48%),#0c0b11;
+ background-attachment:fixed;
+}
+.app{isolation:isolate}
+.top{position:relative}
+.brand{transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s}
+.brand:hover{transform:translateY(-2px);filter:drop-shadow(0 8px 20px #e1306c30)}
+.panel,.results,.guide-panel,.terms-panel{
+ background:var(--gf-glass);
+ border-color:var(--gf-line);
+ box-shadow:0 24px 80px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.055);
+ backdrop-filter:blur(22px) saturate(135%);
+ -webkit-backdrop-filter:blur(22px) saturate(135%);
+}
+.panel{position:relative;overflow:hidden}
+.panel:before,.results:before,.guide-panel:before,.terms-panel:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(135deg,rgba(255,255,255,.055),transparent 34%,transparent 70%,rgba(197,162,255,.035));
+}
+.drop{border-color:rgba(197,162,255,.36);background:rgba(255,255,255,.025)}
+.drop:hover{border-color:#ff8fb8;background:rgba(225,48,108,.075)}
+.primary{position:relative;overflow:hidden;isolation:isolate}
+.primary:before{
+ content:"";position:absolute;inset:-120% auto -120% -35%;width:25%;
+ transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+ transition:left .65s ease;z-index:-1
+}
+.primary:not(:disabled):hover:before{left:125%}
+.secondary,.list-tab,.tab,.search,.user,.stats>div,.guide-step{
+ transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s,background .24s,box-shadow .24s;
+}
+.secondary:hover{transform:translateY(-2px);border-color:rgba(255,143,184,.55);background:#3b2c40}
+.list-tab:hover:not(.active){transform:translateY(-1px)}
+.user{border:1px solid transparent}
+.user:hover{transform:translateX(3px);border-color:rgba(197,162,255,.24);background:rgba(255,255,255,.055)}
+.stats>div{border:1px solid rgba(255,255,255,.045)}
+.stats>div:hover{transform:translateY(-3px);border-color:rgba(255,143,184,.28);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.search:focus{outline:none;border-color:#c5a2ff;box-shadow:0 0 0 4px rgba(197,162,255,.12)}
+:focus-visible{outline:2px solid #d4b6ff;outline-offset:3px}
+.gf-cursor-ring,.gf-cursor-dot{position:fixed;left:0;top:0;z-index:99999;pointer-events:none;border-radius:50%;will-change:transform;opacity:0;transition:opacity .2s, width .2s,height .2s,background .2s,border-color .2s}
+.gf-cursor-ring{width:34px;height:34px;border:1px solid rgba(255,190,218,.8);background:rgba(225,48,108,.055);box-shadow:0 0 22px rgba(225,48,108,.12);transition:opacity .2s,width .2s,height .2s,background .2s,border-color .2s}
+.gf-cursor-dot{width:5px;height:5px;background:#ffd5e5;box-shadow:0 0 12px rgba(255,143,184,.8)}
+.gf-cursor-ready .gf-cursor-ring,.gf-cursor-ready .gf-cursor-dot{opacity:1}
+.gf-cursor-ready,.gf-cursor-ready a,.gf-cursor-ready button,.gf-cursor-ready label,.gf-cursor-ready .drop{cursor:none!important}
+.gf-cursor-ready input,.gf-cursor-ready textarea{cursor:text!important}
+.gf-cursor-hover .gf-cursor-ring{width:52px;height:52px;border-color:rgba(197,162,255,.95);background:rgba(197,162,255,.1)}
+.gf-cursor-down .gf-cursor-ring{width:25px;height:25px;background:rgba(255,143,184,.2)}
+@media(max-width:760px),(hover:none),(pointer:coarse){.gf-cursor-ring,.gf-cursor-dot{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+ .brand-mark{animation:none}
+ .gf-cursor-ring,.gf-cursor-dot{display:none!important}
+ .panel,.intro{animation:none}
+}
