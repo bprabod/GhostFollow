@@ -63,7 +63,7 @@ async function saveAndAnalyze(client,userId,parsed,onProgress){
   const stored=await fetchAllRelationshipRows(client,runId),storedFollowers=stored.filter(row=>row.list_type==="followers").map(row=>row.username).sort(),storedFollowing=stored.filter(row=>row.list_type==="following").map(row=>row.username).sort();
   if(stored.length!==rows.length||!sameStringArray(storedFollowers,parsed.followers)||!sameStringArray(storedFollowing,parsed.following))throw new Error("Database verification failed: the saved usernames do not exactly match the ZIP data. No result was accepted.");
   onProgress(82);
-  const localNotBack=parsed.following.filter(name=>!new Set(parsed.followers).has(name)).sort();
+  const followerSet=new Set(parsed.followers),localNotBack=parsed.following.filter(name=>!followerSet.has(name)).sort();
   const result=await client.rpc("get_ghostfollow_results",{p_run_id:runId});if(result.error)throw result.error;const data=result.data;
   if(!data||!Array.isArray(data.followers)||!Array.isArray(data.following)||!Array.isArray(data.notFollowingBack))throw new Error("PostgreSQL returned an invalid analysis result.");
   const dbFollowers=[...data.followers].sort(),dbFollowing=[...data.following].sort(),dbNotBack=[...data.notFollowingBack].sort();
