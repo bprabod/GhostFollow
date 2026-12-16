@@ -10,52 +10,40 @@
 <body>
 <main class="app">
 <header class="top"><a class="brand" href="./" aria-label="GhostFollow home"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gfLogo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a52"/><stop offset=".52" stop-color="#e1306c"/><stop offset="1" stop-color="#9b5de5"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gfLogo)"/><path d="M32 18a11 11 0 1 0 2 11h-9v-6h16v3a17 17 0 1 1-4-11z" fill="#fff"/></svg><span class="brand-word">ghost<span>follow</span></span></a><nav class="top-links" aria-label="Main sections"><button class="tab active" id="checkTab" type="button" aria-selected="true">Check list</button><button class="tab" id="guideTab" type="button" aria-selected="false">How to get ZIP</button><button class="tab" id="termsTab" type="button" aria-selected="false">Terms &amp; Privacy</button></nav></header>
-<section class="intro" id="intro"><p class="eyebrow">INSTAGRAM FOLLOW CHECKER</p><h1>Who doesn't<br><span>follow you back?</span></h1><p class="sub">Upload your Instagram data ZIP securely. We'll compare your followers and following lists.</p></section>
+<section class="intro" id="intro"><p class="eyebrow">INSTAGRAM FOLLOW CHECKER</p><h1>Who doesn't<br><span>follow you back?</span></h1><p class="sub">Extract your Instagram ZIP on this device. PostgreSQL securely compares your lists.</p></section>
 <section class="panel" id="checkerPanel" aria-labelledby="upload-title">
 <h2 id="upload-title">Check your list</h2>
-<p class="muted">Choose your original Instagram ZIP file. Don't unzip it.</p>
+<p class="muted">Choose your original Instagram ZIP file. Keep it zipped.</p>
 <label class="drop" id="dropZone" for="zipFile"><strong>Choose ZIP file</strong><span>or drag and drop it here</span><small class="file-name" id="fileName"></small></label>
 <input id="zipFile" type="file" accept=".zip,application/zip" hidden>
-<label class="agree"><input type="checkbox" id="consent"><span>I agree to the Terms &amp; Privacy Notice and allow temporary private upload of my own Instagram ZIP for analysis.</span></label>
-
-<button class="primary" id="analyze" disabled>Upload securely &amp; analyze</button>
-<div class="loading-panel hidden" id="loadingPanel" role="status" aria-live="polite"><div class="loading-top"><span class="spinner" aria-hidden="true"></span><b id="progressText">Preparing your ZIP…</b><strong id="progressPercent">0%</strong></div><progress id="progressBar" max="100" value="0"></progress><small>Your ZIP is deleted after analysis or within 24 hours.</small></div>
+<label class="agree"><input type="checkbox" id="consent"><span>I agree to the Terms &amp; Privacy Notice. The ZIP is extracted in this browser; normalized usernames are sent to my private Supabase database for comparison and automatically deleted within 24 hours.</span></label>
+<button class="primary" id="analyze" disabled>Analyze securely</button>
+<div class="loading-panel hidden" id="loadingPanel" role="status" aria-live="polite"><div class="loading-top"><span class="spinner" aria-hidden="true"></span><b id="progressText">Preparing your ZIP…</b><strong id="progressPercent">0%</strong></div><progress id="progressBar" max="100" value="0"></progress><small>Your ZIP stays on this device. Temporary username rows expire within 24 hours.</small></div>
 <div class="error" id="error" role="alert"></div>
-
 </section>
-<section class="terms-panel hidden" id="termsPanel" aria-labelledby="terms-title"><h2 id="terms-title">Terms &amp; Privacy</h2><article class="terms-content"><h3>1. Your data</h3><p>Only upload your own Instagram ZIP or data you have permission to use. GhostFollow never asks for your Instagram password and is not affiliated with Instagram.</p><h3>2. Temporary upload</h3><p>Your ZIP is uploaded to private Supabase Storage for analysis. It is not published or shared publicly.</p><h3>3. Deletion</h3><p>The app tries to delete the ZIP after analysis. A server cleanup job is designed to remove leftover files within 24 hours. Immediate removal from provider backups cannot be guaranteed.</p><h3>4. Results</h3><p>Results are shown in your browser. The current app does not save history, usernames, or ZIP contents in an analysis history.</p><h3>5. Accuracy and safety</h3><p>Results depend on your export. Use only data you are allowed to access. No online service can guarantee absolute security.</p><h3>6. Updates</h3><p>These terms may change. Do not use GhostFollow if you disagree with them.</p><button class="primary terms-back" id="termsBack" type="button">Back to Check list</button></article></section>
+<section class="terms-panel hidden" id="termsPanel" aria-labelledby="terms-title"><h2 id="terms-title">Terms &amp; Privacy</h2><article class="terms-content"><h3>1. Your data</h3><p>Only upload your own Instagram ZIP or data you have permission to use. GhostFollow never asks for your Instagram password and is not affiliated with Instagram.</p><h3>2. Browser extraction</h3><p>Your ZIP is extracted locally in your browser. The ZIP file itself is not uploaded to Supabase. Only normalized Followers and Following usernames are sent to your private Supabase database for comparison.</p><h3>3. Temporary database storage</h3><p>Username rows are stored temporarily in private, user-isolated database tables. PostgreSQL performs the comparison. A database cleanup job removes each analysis and its usernames within 24 hours. You can also clear the current analysis earlier.</p><h3>4. Results and exports</h3><p>Results are returned to your browser for display and CSV, JSON, or HTML export. GhostFollow does not save usernames or ZIP contents in analysis history.</p><h3>5. Accuracy and safety</h3><p>Results depend on your export and the relationship records it contains. Use only data you are allowed to access. No online service can guarantee absolute security.</p><h3>6. Updates</h3><p>These terms may change. Do not use GhostFollow if you disagree with them.</p><button class="primary terms-back" id="termsBack" type="button">Back to Check list</button></article></section>
 <section class="guide-panel hidden" id="guidePanel" aria-labelledby="guide-title">
-<h2 id="guide-title">Get your Instagram ZIP</h2>
-<p class="muted">Follow these steps in the Instagram app. Menu names may vary slightly.</p>
+<h2 id="guide-title">Get your Instagram ZIP</h2><p class="muted">Follow these steps in the Instagram app. Menu names may vary slightly.</p>
 <div class="guide-steps">
 <div class="guide-step"><span class="step-no">01</span><div><b>Open Accounts Center</b><p>Instagram Profile → ☰ Menu → Accounts Center.</p></div></div>
 <div class="guide-step"><span class="step-no">02</span><div><b>Find your information</b><p>Your information and permissions → Download your information.</p></div></div>
 <div class="guide-step"><span class="step-no">03</span><div><b>Choose what to download</b><p>Select your Instagram account → Some of your information → Followers and following.</p></div></div>
 <div class="guide-step"><span class="step-no">04</span><div><b>Set the file format</b><p>Download to device → Date range: All time → Format: JSON or HTML.</p></div></div>
 <div class="guide-step"><span class="step-no">05</span><div><b>Download your ZIP</b><p>Submit the request. When Instagram says it is ready, download the ZIP file. Keep it zipped.</p></div></div>
-</div>
-<p class="guide-note">Only use your own Instagram export. GhostFollow never needs your Instagram password.</p>
-<button class="primary" id="backToCheck" type="button">I've got my ZIP — check my list</button>
+</div><p class="guide-note">Only use your own Instagram export. GhostFollow never needs your Instagram password.</p><button class="primary" id="backToCheck" type="button">I've got my ZIP — check my list</button>
 </section>
 <section class="results hidden" id="results" aria-live="polite">
-<h2>Your results</h2>
-<p class="hint" id="historyStatus" role="status">History is optional. Your ZIP and usernames stay in this browser.</p>
-<div class="stats">
-<div><span>FOLLOWERS</span><b id="followersCount">0</b></div>
-<div><span>FOLLOWING</span><b id="followingCount">0</b></div>
-<div><span>NOT FOLLOWING BACK</span><b id="notBackCount">0</b></div>
-</div>
-<div class="result-panel">
-<div class="result-head"><h3>Not following you back</h3><div class="actions"><button class="secondary" id="downloadCsv">Export CSV</button><button class="secondary" id="clear">Clear</button></div></div>
+<h2>Your results</h2><p class="hint" id="historyStatus" role="status">Only temporary username rows are stored in Supabase and automatically deleted within 24 hours.</p>
+<div class="stats"><div><span>FOLLOWERS</span><b id="followersCount">0</b></div><div><span>FOLLOWING</span><b id="followingCount">0</b></div><div><span>NOT FOLLOWING BACK</span><b id="notBackCount">0</b></div></div>
+<div class="result-panel"><div class="result-head"><h3>Not following you back</h3><div class="actions"><button class="secondary" id="downloadCsv">Export CSV</button><button class="secondary" id="downloadJson">Export JSON</button><button class="secondary" id="downloadHtml">Export HTML</button><button class="secondary" id="clear">Clear</button></div></div>
 <div class="list-tabs" role="tablist" aria-label="Instagram lists"><button class="list-tab active" type="button" data-list="notBack" role="tab" aria-selected="true">Don’t follow back</button><button class="list-tab" type="button" data-list="followers" role="tab" aria-selected="false">Followers</button><button class="list-tab" type="button" data-list="following" role="tab" aria-selected="false">Following</button></div>
-<input class="search" id="search" type="search" placeholder="Search usernames…" aria-label="Search usernames">
-<div class="user-list" id="userList"></div>
-</div>
+<input class="search" id="search" type="search" placeholder="Search usernames…" aria-label="Search usernames"><div class="user-list" id="userList"></div></div>
 <p class="hint">This reflects the date your Instagram ZIP was created. It does not show historical unfollows.</p>
 </section>
 <footer><small>© <span id="year">2026</span> GhostFollow</small><p class="developer-credit">Developed by <strong>bprabod</strong></p></footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" defer></script>
 <script src="./app.js" defer></script>
-<script defer>document.addEventListener("DOMContentLoaded",()=>{const tabs=[["checkTab","checkerPanel"],["guideTab","guidePanel"],["termsTab","termsPanel"]];const intro=document.getElementById("intro"),results=document.getElementById("results");function showView(active){tabs.forEach(([tabId,panelId])=>{const tab=document.getElementById(tabId),selected=tabId===active;tab.classList.toggle("active",selected);tab.setAttribute("aria-selected",String(selected));document.getElementById(panelId).classList.toggle("hidden",!selected)});intro.classList.toggle("hidden",active!=="checkTab");document.querySelector(".app").classList.toggle("terms-view",active==="termsTab");if(active!=="checkTab"&&results)results.classList.add("hidden");}tabs.forEach(([tabId])=>document.getElementById(tabId).addEventListener("click",()=>showView(tabId)));document.getElementById("backToCheck").addEventListener("click",()=>showView("checkTab"));document.getElementById("termsBack").addEventListener("click",()=>showView("checkTab"));});</script>
+<script defer>document.addEventListener("DOMContentLoaded",()=>{const tabs=[["checkTab","checkerPanel"],["guideTab","guidePanel"],["termsTab","termsPanel"]];const intro=document.getElementById("intro"),results=document.getElementById("results");function showView(active){tabs.forEach(([tabId,panelId])=>{const tab=document.getElementById(tabId),selected=tabId===active;tab.classList.toggle("active",selected);tab.setAttribute("aria-selected",String(selected));document.getElementById(panelId).classList.toggle("hidden",!selected)});intro.classList.toggle("hidden",active!=="checkTab");document.querySelector(".app").classList.toggle("terms-view",active==="termsTab");if(active!=="checkTab"&&results)results.classList.add("hidden")}tabs.forEach(([tabId])=>document.getElementById(tabId).addEventListener("click",()=>showView(tabId)));document.getElementById("backToCheck").addEventListener("click",()=>showView("checkTab"));document.getElementById("termsBack").addEventListener("click",()=>showView("checkTab"))});</script>
 </body></html>
