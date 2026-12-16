@@ -20,10 +20,4 @@ $('search').addEventListener('input',renderList);
 $('downloadCsv').addEventListener('click',()=>{const csv='username\n'+notFollowingBack.map(n=>'"'+n.replace(/"/g,'""')+'"').join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='ghostfollow-non-followers.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('clear').addEventListener('click',()=>{selectedFile=null;notFollowingBack=[];input.value='';$('fileName').textContent='';$('consent').checked=false;$('results').classList.add('hidden');$('search').value='';$('error').textContent='';$('followersCount').textContent='0';$('followingCount').textContent='0';$('notBackCount').textContent='0';$('userList').replaceChildren();updateButton();window.scrollTo({top:0,behavior:'smooth'})});
 $('year').textContent=String(new Date().getFullYear());
-const themeButton=$('themeToggle');
-const themeMeta=document.querySelector('meta[name="theme-color"]');
-function setTheme(theme,save){document.body.dataset.theme=theme;const dark=theme==='dark';themeButton.querySelector('.theme-toggle-icon').textContent=dark?'☀':'☾';themeButton.querySelector('.theme-toggle-label').textContent=dark?'Light':'Dark';themeButton.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');if(themeMeta)themeMeta.setAttribute('content',dark?'#111116':'#f7f7f9');if(save){try{localStorage.setItem('ghostfollow-theme',theme)}catch(_){}}}
-let savedTheme=null;try{savedTheme=localStorage.getItem('ghostfollow-theme')}catch(_){}
-setTheme(savedTheme==='dark'||savedTheme==='light'?savedTheme:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),false);
-themeButton.addEventListener('click',()=>setTheme(document.body.dataset.theme==='dark'?'light':'dark',true));
 })();
