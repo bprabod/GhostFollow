@@ -50,7 +50,7 @@
 </section>
 <footer><p>Your ZIP is processed in your browser and is not uploaded to a GhostFollow server. The ZIP reader is loaded from a third-party CDN. Never enter your Instagram password here.</p><small>© <span id="year">2026</span> GhostFollow</small><p class="developer-credit">Developed by <strong>bprabod</strong></p></footer>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.defer=true;document.head.appendChild(s);"></script>
 <script src="./app.js" defer></script>
 <script defer>document.addEventListener("DOMContentLoaded",()=>{const c=document.getElementById("checkTab"),g=document.getElementById("guideTab"),cp=document.getElementById("checkerPanel"),gp=document.getElementById("guidePanel"),intro=document.getElementById("intro"),res=document.getElementById("results");function showGuide(on){c.classList.toggle("active",!on);g.classList.toggle("active",on);c.setAttribute("aria-selected",String(!on));g.setAttribute("aria-selected",String(on));cp.classList.toggle("hidden",on);gp.classList.toggle("hidden",!on);intro.classList.toggle("hidden",on);if(on&&res)res.classList.add("hidden");}c.addEventListener("click",()=>showGuide(false));g.addEventListener("click",()=>showGuide(true));document.getElementById("backToCheck").addEventListener("click",()=>showGuide(false));});</script>
 </body></html>
