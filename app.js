@@ -19,5 +19,12 @@ function renderList(){const q=$('search').value.trim().toLowerCase(),shown=notFo
 $('search').addEventListener('input',renderList);
 $('downloadCsv').addEventListener('click',()=>{const csv='username\n'+notFollowingBack.map(n=>'"'+n.replace(/"/g,'""')+'"').join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='ghostfollow-non-followers.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('clear').addEventListener('click',()=>{selectedFile=null;notFollowingBack=[];input.value='';$('fileName').textContent='';$('consent').checked=false;$('results').classList.add('hidden');$('search').value='';$('error').textContent='';$('followersCount').textContent='0';$('followingCount').textContent='0';$('notBackCount').textContent='0';$('userList').replaceChildren();updateButton();window.scrollTo({top:0,behavior:'smooth'})});
+
+// Keep the active navigation tab in sync with the section being viewed.
+const navLinks=[...document.querySelectorAll('.nav-right .nav-tab')];
+const navTargets=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+function setActiveNav(id){navLinks.forEach(link=>{const active=link.getAttribute('href')==='#'+id;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})}
+navLinks.forEach(link=>link.addEventListener('click',()=>{const id=link.getAttribute('href').slice(1);setActiveNav(id)}));
+if('IntersectionObserver' in window){const navObserver=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible)setActiveNav(visible.target.id)},{rootMargin:'-100px 0px -58% 0px',threshold:[0,.15,.35,.6]});navTargets.forEach(target=>navObserver.observe(target))}
 $('year').textContent=String(new Date().getFullYear());
 })();
