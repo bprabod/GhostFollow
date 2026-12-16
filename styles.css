@@ -29,3 +29,29 @@
 .tab:hover{color:#fff;background:#292431}
 .tab.active{background:linear-gradient(105deg,#f77737,#e1306c 58%,#9b5de5);color:#fff;box-shadow:0 4px 15px #e1306c30}
 @media(max-width:520px){.top{gap:16px;margin-bottom:27px;padding-bottom:16px}.top-links{width:min(100%,330px)}.tab{padding:10px 8px;font-size:12px}}
+
+/* Desktop split layout: headline left, ZIP uploader right */
+.app{width:min(1080px,calc(100% - 48px));display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,0.95fr);column-gap:clamp(32px,6vw,76px);row-gap:0;align-items:center}
+.top,.results,footer,.guide-panel{grid-column:1/-1;width:100%}
+.top{margin-bottom:46px}
+.intro{grid-column:1;grid-row:2;text-align:left;max-width:480px;margin:0;justify-self:start}
+.intro h1{font-size:clamp(42px,5.4vw,66px);letter-spacing:-3px}
+.intro .sub{margin:0;max-width:430px}
+.panel{grid-column:2;grid-row:2;text-align:left;margin:0;width:100%}
+.panel .agree{justify-content:flex-start;margin:20px 0}
+.panel .hint{text-align:left}
+.panel h2{font-size:24px}
+.results{grid-column:1/-1;margin-top:32px}
+.guide-panel{grid-column:1/-1}
+footer{grid-column:1/-1}
+@media(max-width:760px){
+ .app{width:min(620px,calc(100% - 28px));display:flex;flex-direction:column;align-items:stretch}
+ .top{width:100%;margin-bottom:30px}
+ .intro{width:100%;text-align:center;margin:0 auto 24px;max-width:600px}
+ .intro h1{font-size:clamp(39px,9vw,58px);letter-spacing:-2.5px}
+ .intro .sub{margin:0 auto}
+ .panel{width:100%;text-align:center}
+ .panel .agree{justify-content:center;margin:20px auto}
+ .panel .hint{text-align:center}
+ .results,.guide-panel,footer{width:100%}
+}
