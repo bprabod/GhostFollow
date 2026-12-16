@@ -9,9 +9,9 @@
 </head>
 <body>
 <main class="app">
-<header class="top"><a class="brand" href="./" aria-label="GhostFollow home"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gfLogo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a52"/><stop offset=".52" stop-color="#e1306c"/><stop offset="1" stop-color="#9b5de5"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gfLogo)"/><path d="M32 18a11 11 0 1 0 2 11h-9v-6h16v3a17 17 0 1 1-4-11z" fill="#fff"/></svg><span class="brand-word">ghost<span>follow</span></span></a><div class="top-links"><span class="local">NO LOGIN REQUIRED</span><a class="guide-open" href="./guide.html" target="_blank" rel="noopener">How to get ZIP <span aria-hidden="true">↗</span></a></div></header>
-<section class="intro"><p class="eyebrow">INSTAGRAM FOLLOW CHECKER</p><h1>Who doesn't<br><span>follow you back?</span></h1><p class="sub">Upload your Instagram data ZIP. We'll compare your followers and following lists in this browser.</p></section>
-<section class="panel" aria-labelledby="upload-title">
+<header class="top"><a class="brand" href="./" aria-label="GhostFollow home"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gfLogo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a52"/><stop offset=".52" stop-color="#e1306c"/><stop offset="1" stop-color="#9b5de5"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gfLogo)"/><path d="M32 18a11 11 0 1 0 2 11h-9v-6h16v3a17 17 0 1 1-4-11z" fill="#fff"/></svg><span class="brand-word">ghost<span>follow</span></span></a><nav class="top-links" aria-label="Main sections"><button class="tab active" id="checkTab" type="button" aria-selected="true">Check list</button><button class="tab" id="guideTab" type="button" aria-selected="false">How to get ZIP</button><span class="local">NO LOGIN REQUIRED</span></nav></header>
+<section class="intro" id="intro"><p class="eyebrow">INSTAGRAM FOLLOW CHECKER</p><h1>Who doesn't<br><span>follow you back?</span></h1><p class="sub">Upload your Instagram data ZIP. We'll compare your followers and following lists in this browser.</p></section>
+<section class="panel" id="checkerPanel" aria-labelledby="upload-title">
 <h2 id="upload-title">Check your list</h2>
 <p class="muted">Choose your original Instagram ZIP file. Don't unzip it.</p>
 <label class="drop" id="dropZone" for="zipFile"><strong>Choose ZIP file</strong><span>or drag and drop it here</span><small class="file-name" id="fileName"></small></label>
@@ -20,6 +20,19 @@
 <button class="primary" id="analyze" disabled>Find who doesn't follow me back</button>
 <div class="error" id="error" role="alert"></div>
 <p class="hint">Export your Instagram information in <b>JSON</b> format and include <b>Followers and following</b>.</p>
+</section>
+<section class="guide-panel hidden" id="guidePanel" aria-labelledby="guide-title">
+<h2 id="guide-title">Get your Instagram ZIP</h2>
+<p class="muted">Follow these steps in the Instagram app. Menu names may vary slightly.</p>
+<div class="guide-steps">
+<div class="guide-step"><span class="step-no">01</span><div><b>Open Accounts Center</b><p>Instagram Profile → ☰ Menu → Accounts Center.</p></div></div>
+<div class="guide-step"><span class="step-no">02</span><div><b>Find your information</b><p>Your information and permissions → Download your information.</p></div></div>
+<div class="guide-step"><span class="step-no">03</span><div><b>Choose what to download</b><p>Select your Instagram account → Some of your information → Followers and following.</p></div></div>
+<div class="guide-step"><span class="step-no">04</span><div><b>Set the file format</b><p>Download to device → Date range: All time → Format: JSON.</p></div></div>
+<div class="guide-step"><span class="step-no">05</span><div><b>Download your ZIP</b><p>Submit the request. When Instagram says it is ready, download the ZIP file. Keep it zipped.</p></div></div>
+</div>
+<p class="guide-note">Only use your own Instagram export. GhostFollow never needs your Instagram password.</p>
+<button class="primary" id="backToCheck" type="button">I've got my ZIP — check my list</button>
 </section>
 <section class="results hidden" id="results" aria-live="polite">
 <h2>Your results</h2>
@@ -39,4 +52,5 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
 <script src="./app.js" defer></script>
+<script defer>document.addEventListener("DOMContentLoaded",()=>{const c=document.getElementById("checkTab"),g=document.getElementById("guideTab"),cp=document.getElementById("checkerPanel"),gp=document.getElementById("guidePanel"),intro=document.getElementById("intro"),res=document.getElementById("results");function showGuide(on){c.classList.toggle("active",!on);g.classList.toggle("active",on);c.setAttribute("aria-selected",String(!on));g.setAttribute("aria-selected",String(on));cp.classList.toggle("hidden",on);gp.classList.toggle("hidden",!on);intro.classList.toggle("hidden",on);if(on&&res)res.classList.add("hidden");}c.addEventListener("click",()=>showGuide(false));g.addEventListener("click",()=>showGuide(true));document.getElementById("backToCheck").addEventListener("click",()=>showGuide(false));});</script>
 </body></html>
