@@ -137,3 +137,7 @@ footer{grid-column:1/-1}
  .user{align-items:flex-start;flex-wrap:wrap}
  .user a{max-width:100%}
 }
+
+
+/* Keep long result lists responsive without creating thousands of rows at once */
+.load-more{display:block;width:100%;margin:10px 0 2px;padding:12px;font-weight:700}
