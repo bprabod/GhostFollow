@@ -61,7 +61,9 @@ async function fetchAllNames(client,table,runId){
   all.push(...result.data.map(row=>row.username));
   if(result.data.length<pageSize)break;
  }
- return all;
+ // PostgreSQL's locale collation can order punctuation/digits differently from JavaScript.
+ // Normalize the combined page results with the same default sort used by ZIP parsing.
+ return all.sort();
 }
 function sameStringArray(a,b){return a.length===b.length&&a.every((value,index)=>value===b[index])}
 async function saveAndAnalyze(client,userId,parsed,onProgress){
