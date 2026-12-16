@@ -119,3 +119,6 @@ footer{grid-column:1/-1}
 .intro h1{letter-spacing:-2px;padding-right:.12em;overflow:visible}
 .intro h1 span{display:inline-block;padding-right:.08em}
 @media(min-width:761px){.intro h1{font-size:clamp(38px,4.35vw,55px);letter-spacing:-1.9px}}
+
+
+.developer-credit{margin:9px 0 0!important;color:#c9b6d2!important;font-size:12px!important;letter-spacing:.35px;font-weight:600}.developer-credit strong{color:#ff9bb9;font-weight:850}
