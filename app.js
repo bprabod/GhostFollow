@@ -29,13 +29,15 @@ async function inspectZip(file,onProgress){
  if(file.size>MAX_ZIP)throw new Error("This ZIP is larger than 50 MB.");
  const zip=await window.JSZip.loadAsync(file,{createFolders:false,checkCRC32:false}),all=Object.keys(zip.files);
  if(all.length>MAX_FILES)throw new Error("This ZIP contains too many files to inspect safely.");
- const paths=all.filter(name=>!zip.files[name].dir);let expanded=0;
- for(const name of paths){const size=zip.files[name]._data?.uncompressedSize;if(typeof size==="number"&&Number.isFinite(size)){expanded+=size;if(size>MAX_ENTRY)throw new Error("A file inside this ZIP is too large to inspect safely (25 MB maximum per file).");if(expanded>MAX_EXPANDED)throw new Error("The uncompressed ZIP is larger than the 100 MB browser processing limit.")}}
- const jf=findListFiles(paths,"followers","json"),jn=findListFiles(paths,"following","json"),hf=findListFiles(paths,"followers","html"),hn=findListFiles(paths,"following","html");let measuredExpanded=0;const readTextEntry=async(entry,path)=>{const text=await entry.async("string"),bytes=new TextEncoder().encode(text).byteLength;if(bytes>MAX_ENTRY)throw new Error("A selected Instagram file exceeds the 25 MB processing limit: "+path);measuredExpanded+=bytes;if(measuredExpanded>MAX_EXPANDED)throw new Error("The selected Instagram files exceed the 100 MB processing limit.");return text};
+ const paths=all.filter(name=>!zip.files[name].dir);
+ const jf=findListFiles(paths,"followers","json"),jn=findListFiles(paths,"following","json"),hf=findListFiles(paths,"followers","html"),hn=findListFiles(paths,"following","html");
  let format,fp,np;if(jf.length&&jn.length){format="JSON";fp=jf;np=jn}else if(hf.length&&hn.length){format="HTML";fp=hf;np=hn}else throw new Error("Both Followers and Following files were not found. Include every Followers and Following file in the Instagram download.");
+ const selectedPaths=[...new Set([...fp,...np])];let declaredExpanded=0,measuredExpanded=0;
+ for(const path of selectedPaths){const size=zip.files[path]?._data?.uncompressedSize;if(typeof size==="number"&&Number.isFinite(size)){if(size>MAX_ENTRY)throw new Error("A selected Instagram file exceeds the 25 MB processing limit: "+path);declaredExpanded+=size;if(declaredExpanded>MAX_EXPANDED)throw new Error("The Followers and Following files exceed the 100 MB browser processing limit.")}}
+ const readTextEntry=async(entry,path)=>{const text=await entry.async("string"),bytes=new TextEncoder().encode(text).byteLength;if(bytes>MAX_ENTRY)throw new Error("A selected Instagram file exceeds the 25 MB processing limit: "+path);measuredExpanded+=bytes;if(measuredExpanded>MAX_EXPANDED)throw new Error("The selected Instagram files exceed the 100 MB processing limit.");return text};
  const parse=async(files,type)=>{const names=new Set(),stats=[];let sourceRecords=0,unreadable=0,conflicts=0,duplicates=0;
   for(let i=0;i<files.length;i++){const path=files[i],entry=zip.file(path);if(!entry)throw new Error("Could not read ZIP entry: "+path);
-   if(format==="JSON"){let parsed;try{const raw=await readTextEntry(entry,path);parsed=JSON.parse(raw.replace(/^\uFEFF/,""))}catch{throw new Error("The Instagram JSON file is invalid: "+path)}
+   if(format==="JSON"){let parsed;const raw=await readTextEntry(entry,path);try{parsed=JSON.parse(raw.replace(/^\uFEFF/,""))}catch{throw new Error("The Instagram JSON file is invalid: "+path)}
     const rows=rowsForType(parsed,type,path);if(!Array.isArray(rows))throw new Error("Unexpected list format in "+path);sourceRecords+=rows.length;
     for(const row of rows){const found=extractRecord(row);if(found.conflict){conflicts++;continue}if(!found.username){unreadable++;continue}if(names.has(found.username))duplicates++;names.add(found.username)}
     stats.push({file:path,records:rows.length,unique:names.size});
